@@ -1,0 +1,1 @@
+Get the be free site ready to go live. Check: `npm run dev` loads with no console errors, reduced motion works, phone width 375px looks right, `wrangler.jsonc` has a real database_id. List anything that blocks deploy. Do NOT run deploy or touch DNS; I'll do that myself.

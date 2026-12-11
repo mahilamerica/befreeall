@@ -1,0 +1,303 @@
+/* other scripts: self-hosted Noto Serif cut to one script each. a file only downloads when its letters are on screen */
+@font-face { font-family: "BF deva"; src: url(vendor/noto/bf-deva.woff2) format("woff2"); font-display: swap; unicode-range: U+0900-097F,U+A8E0-A8FF,U+1CD0-1CFF,U+200C-200D,U+25CC; }
+@font-face { font-family: "BF beng"; src: url(vendor/noto/bf-beng.woff2) format("woff2"); font-display: swap; unicode-range: U+0980-09FF,U+200C-200D,U+25CC; }
+@font-face { font-family: "BF guru"; src: url(vendor/noto/bf-guru.woff2) format("woff2"); font-display: swap; unicode-range: U+0A00-0A7F,U+200C-200D,U+25CC; }
+@font-face { font-family: "BF gujr"; src: url(vendor/noto/bf-gujr.woff2) format("woff2"); font-display: swap; unicode-range: U+0A80-0AFF,U+200C-200D,U+25CC; }
+@font-face { font-family: "BF orya"; src: url(vendor/noto/bf-orya.woff2) format("woff2"); font-display: swap; unicode-range: U+0B00-0B7F,U+200C-200D,U+25CC; }
+@font-face { font-family: "BF taml"; src: url(vendor/noto/bf-taml.woff2) format("woff2"); font-display: swap; unicode-range: U+0B80-0BFF,U+200C-200D,U+25CC; }
+@font-face { font-family: "BF telu"; src: url(vendor/noto/bf-telu.woff2) format("woff2"); font-display: swap; unicode-range: U+0C00-0C7F,U+200C-200D,U+25CC; }
+@font-face { font-family: "BF knda"; src: url(vendor/noto/bf-knda.woff2) format("woff2"); font-display: swap; unicode-range: U+0C80-0CFF,U+200C-200D,U+25CC; }
+@font-face { font-family: "BF mlym"; src: url(vendor/noto/bf-mlym.woff2) format("woff2"); font-display: swap; unicode-range: U+0D00-0D7F,U+200C-200D,U+25CC; }
+@font-face { font-family: "BF sinh"; src: url(vendor/noto/bf-sinh.woff2) format("woff2"); font-display: swap; unicode-range: U+0D80-0DFF,U+111E1-111F4,U+200C-200D,U+25CC; }
+@font-face { font-family: "BF thai"; src: url(vendor/noto/bf-thai.woff2) format("woff2"); font-display: swap; unicode-range: U+0E00-0E7F,U+200C-200D,U+25CC; }
+@font-face { font-family: "BF laoo"; src: url(vendor/noto/bf-laoo.woff2) format("woff2"); font-display: swap; unicode-range: U+0E80-0EFF,U+200C-200D,U+25CC; }
+@font-face { font-family: "BF khmr"; src: url(vendor/noto/bf-khmr.woff2) format("woff2"); font-display: swap; unicode-range: U+1780-17FF,U+19E0-19FF,U+200C-200D,U+25CC; }
+@font-face { font-family: "BF mymr"; src: url(vendor/noto/bf-mymr.woff2) format("woff2"); font-display: swap; unicode-range: U+1000-109F,U+AA60-AA7F,U+A9E0-A9FF,U+200C-200D,U+25CC; }
+@font-face { font-family: "BF ethi"; src: url(vendor/noto/bf-ethi.woff2) format("woff2"); font-display: swap; unicode-range: U+1200-139F,U+2D80-2DDF,U+AB00-AB2F; }
+@font-face { font-family: "BF geor"; src: url(vendor/noto/bf-geor.woff2) format("woff2"); font-display: swap; unicode-range: U+10A0-10FF,U+1C90-1CBF,U+2D00-2D2F; }
+@font-face { font-family: "BF armn"; src: url(vendor/noto/bf-armn.woff2) format("woff2"); font-display: swap; unicode-range: U+0530-058F,U+FB13-FB17; }
+@font-face { font-family: "BF hebr"; src: url(vendor/noto/bf-hebr.woff2) format("woff2"); font-display: swap; unicode-range: U+0590-05FF,U+FB1D-FB4F; }
+@font-face { font-family: "BF arab"; src: url(vendor/noto/bf-arab.woff2) format("woff2"); font-display: swap; unicode-range: U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200D,U+25CC; }
+@font-face { font-family: "BF jpan"; src: url(vendor/noto/bf-jpan.woff2) format("woff2"); font-display: swap; unicode-range: U+3044,U+3046,U+304B,U+304D,U+304F,U+3051,U+3052,U+3053,U+3055,U+3056,U+3057,U+3064,U+3066,U+3068,U+306A,U+306B,U+306E,U+3075,U+3084,U+3089,U+308D,U+3092,U+30A2,U+30C8,U+30FC,U+5206,U+58F0,U+597D,U+5E83,U+5FC3,U+611B,U+6B63,U+7531,U+76F4,U+805E,U+81EA,U+8FFD; }
+@font-face { font-family: "BF hans"; src: url(vendor/noto/bf-hans.woff2) format("woff2"); font-display: swap; unicode-range: U+4F20,U+4F60,U+503E,U+505A,U+521B,U+542C,U+5584,U+5728,U+5DF1,U+5FC3,U+672F,U+70ED,U+7231,U+7531,U+7684,U+76AE,U+771F,U+81EA,U+826F,U+827A,U+8981,U+8BDA,U+8C03,U+8FFD,U+9012,U+9020,U+968F; }
+@font-face { font-family: "BF hant"; src: url(vendor/noto/bf-hant.woff2) format("woff2"); font-display: swap; unicode-range: U+4F4F,U+4F60,U+500B,U+505A,U+50B3,U+50BE,U+5275,U+5413,U+5584,U+5605,U+5728,U+5DF1,U+5FC3,U+611B,U+641E,U+64AD,U+6563,U+71B1,U+7531,U+7672,U+7684,U+76AE,U+771F,U+807D,U+81EA,U+826F,U+85DD,U+8853,U+8981,U+8AA0,U+8ABF,U+8D70,U+8DDF,U+8FD4,U+8FFD,U+9020,U+905E,U+96A8; }
+@font-face { font-family: "BF kore"; src: url(vendor/noto/bf-kore.woff2) format("woff2"); font-display: swap; unicode-range: U+AC00,U+AC8C,U+ACE0,U+B098,U+B108,U+B204,U+B2E4,U+B2F5,U+B4E4,U+B530,U+B6B1,U+B77C,U+B791,U+B86D,U+B97C,U+B9AC,U+B9C8,U+B9CC,U+C0AC,U+C18C,U+C220,U+C2E4,U+C5B4,U+C5C9,U+C5F4,U+C608,U+C720,U+C744,U+C74C,U+C758,U+C790,U+C815,U+C9C4,U+D558; }
+:root {
+  --red: #ff0000;
+  --green: #3f9b4b;   /* earthy forest green */
+  --glow: rgba(74, 170, 90, .75);
+  --bone: #f9f6ee;    /* "be free" */
+  --lime: #32cd32;    /* the place */
+  --lime-glow: rgba(50, 205, 50, .45);
+  --forest: #228b22;  /* the glow round the place's letters */
+  --blood: #8b0000;   /* the glow round the heart */
+  /* Times New Roman for Latin, Greek and Cyrillic; each Noto face covers only its own script, so it never touches those */
+  --scripts: "BF arab", "BF hebr", "BF deva", "BF beng", "BF guru", "BF gujr", "BF orya", "BF taml", "BF telu", "BF knda", "BF mlym",
+    "BF sinh", "BF thai", "BF laoo", "BF khmr", "BF mymr", "BF ethi", "BF geor", "BF armn";
+  --serif: var(--scripts), "Times New Roman", Times, "Liberation Serif", serif;
+  /* one easing curve and one timing scale for every transition (mirrored in motion.js). transform and opacity only */
+  --ease: cubic-bezier(.32, .72, 0, 1);
+  --t1: 120ms; --t2: 240ms; --t3: 480ms; --t4: 960ms;
+  /* every line, "be free" and the place: 11pt on a small phone, growing with the screen; the widest line
+     (11.2em) always fits the width, and all six lines fit the height */
+  --fs: min(clamp(11pt, calc(11pt + (100vw - 320px) * .025), 4rem), calc((100vw - 2rem) / 11.6), calc((100svh - 6rem) / 10));
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; color: #fff; font-family: var(--serif); }
+body { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.stage {
+  min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(.5rem, 2vh, 1.2rem); padding: 2rem 1rem calc(2rem + env(safe-area-inset-bottom)); text-align: center;
+}
+/* one row: "be free" | heart (always dead center) | place. --fs fits "be free ♥ austin" in the width.
+   intro (config.js type): five lines type, "be free" types on (3s), the heart fades in (3s), then the place appears.
+   app.js sets --heart-at, --heart-ms and --place-at from config.js; the fallbacks here are its defaults. */
+.row {
+  width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: .3em; font-size: var(--fs);
+}
+.be { justify-self: end; min-width: 0; margin: 0; font-size: 1em; font-weight: 400; line-height: 1.1; text-wrap: balance; text-align: right; letter-spacing: .01em; color: var(--bone); }
+@keyframes type { from { opacity: 0; } to { opacity: 1; } }
+.heart-link { --hx: max(.25em, calc(22px - .924em)); display: block; padding: .3em var(--hx); margin: -.3em calc(-1 * var(--hx)); /* ≥44px tap area, no layout shift */ line-height: 0; border-radius: .2em; animation: fade var(--heart-ms, 1s) var(--ease) var(--heart-at, 12.3s) both; }
+.heart-link picture { display: block; }
+.heart { display: block; height: 2.56em; width: auto; mix-blend-mode: lighten; /* its black backing lets the glow through; the red is untouched */ }
+/* the heart stays still. hover (or tap) and it beats once: lub-dub */
+.beatbox { display: block; position: relative; }
+.heart-glow { position: absolute; inset: 0; background: url(heart.webp) center / contain no-repeat;
+  transform: scale(1.06); filter: blur(.11em) brightness(.554); /* #fb0102 × .554 ≈ #8b0000 */ opacity: .5; }
+@keyframes lubdub { 0%, 50%, 100% { transform: scale(1); } 12% { transform: scale(1.1); } 22% { transform: scale(1.01); } 32% { transform: scale(1.065); } }
+@keyframes lubdub-once { 0%, 100% { transform: scale(1); } 24% { transform: scale(1.1); } 44% { transform: scale(1.01); } 64% { transform: scale(1.065); } }
+@keyframes lubdub-tap { 0%, 100% { transform: scale(1); } 24% { transform: scale(1.1); } 44% { transform: scale(1.01); } 64% { transform: scale(1.065); } }
+@media (hover: hover) { .heart-link:hover .beatbox { animation: lubdub-once var(--t3) var(--ease); } }
+.heart-link.beat .beatbox { animation: lubdub-tap var(--t3) var(--ease); }
+
+/* the place: tap to add yours */
+.place {
+  justify-self: start; margin-left: -.2em; white-space: nowrap;
+  background: none; border: 0; padding: .15em .2em; cursor: pointer; border-radius: .2em;
+  font-size: 1em; color: var(--lime); min-height: 48px;
+  /* lime letters, a soft forest green glow hugging their outline */
+  text-shadow: 0 0 .05em var(--forest), 0 0 .18em var(--forest), 0 0 .42em rgba(34, 139, 34, .6);
+  animation: fade var(--t4) var(--ease) var(--place-at, 13.3s) both;
+}
+.place:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--green); }
+/* flag, then the name. a brighter glow fades in over it on hover or tap (opacity only) */
+.flap { display: inline-flex; align-items: center; gap: .24em; transition: opacity var(--t3) var(--ease); }
+.flap.out { opacity: 0; }
+.flap .flag { height: .72em; }
+.lns { position: relative; display: inline-flex; flex-direction: column; align-items: flex-start; }
+.lns .glow { position: absolute; inset: 0; display: inherit; flex-direction: inherit; align-items: inherit; color: transparent;
+  text-shadow: 0 0 .25em var(--lime-glow), 0 0 .7em var(--lime-glow); opacity: 0; transition: opacity var(--t2) var(--ease); pointer-events: none; }
+.place:hover .glow, .place:focus-visible .glow, .place.glow .glow { opacity: 1; }
+.ln { display: block; line-height: 1.18; }
+.flap .ln { font-family: var(--serif); } /* the place keeps whole-name fonts, never a few letters from a line subset */
+.ln.latin { font-size: .5em; line-height: 1.3; } /* کراچی over Karachi: the name in Latin letters, under its own */
+/* flags: self-hosted SVG, same everywhere */
+.flag { display: inline-block; flex: none; height: .8em; width: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .1em; vertical-align: -.06em; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
+.pl { display: inline-flex; align-items: center; gap: .32em; max-width: 100%; }
+.pl > span { min-width: 0; overflow-wrap: anywhere; }
+
+/* five lines above the main row, all the size of "be free": they type on one after another (config.js type) */
+.says { display: flex; flex-direction: column; align-items: center; font-size: var(--fs); color: var(--bone); }
+.says { width: 100%; }
+.say { margin: 0; line-height: 1.15; text-wrap: balance; } /* a long line in another language wraps; English never does */
+/* one key at a time: --d the line's start (set on the line), --k each key's moment in it (set on the key) */
+.tw span[aria-hidden] span:not(.w) { position: relative; animation: type 1ms linear calc(var(--d) + var(--k)) both; }
+/* the gold guide light: each letter lights gold as it types, then fades, so a soft glowing string runs along the line
+   ahead of the eye. a gold copy of the letter over it, opacity only (the GPU's work); no light with reduced motion */
+.tw span[aria-hidden] span:not(.w)::after {
+  content: attr(data-c); position: absolute; left: 0; top: 0; line-height: normal; white-space: pre; pointer-events: none;
+  color: #ffd700; -webkit-text-fill-color: #ffd700; text-shadow: 0 0 .18em rgba(255, 215, 0, .85), 0 0 .5em rgba(255, 215, 0, .4);
+  opacity: 0; animation: glint .7s cubic-bezier(.2, .6, .35, 1) calc(var(--d) + var(--k)) none;
+}
+@keyframes glint { from { opacity: 1; } to { opacity: 0; } }
+/* moonlight: the bone white letters keep a soft, cool silver-blue glow, close to the letter so it stays sharp */
+.says, .be { text-shadow: 0 0 .05em rgba(220, 230, 255, .4), 0 0 .2em rgba(170, 195, 245, .22); }
+/* when the place changes language: one soft fade out and back in, with the place */
+.says, .be { transition: opacity var(--t3) var(--ease); }
+.says.swap, .be.swap { opacity: 0; }
+.says, .be { cursor: pointer; } /* tap any line: choose your language */
+/* gold touch: hover or press a word and a golden shimmer runs through its letters */
+.w.gold:not(.lt3) {
+  text-shadow: none; /* a shadow would cover the gold painted through the letters */
+  background: linear-gradient(100deg, var(--bone) 0 34%, #ffd700 44%, #fff4b8 50%, #ffd700 56%, var(--bone) 66% 100%);
+  background-size: 300% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent; animation: shimmer .9s var(--ease) both;
+}
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+/* the "<3" is always gold, softly glowing */
+.lt3 { color: #ffd700; text-shadow: 0 0 .3em rgba(255, 215, 0, .55), 0 0 .8em rgba(255, 215, 0, .25); }
+/* "add your Language!" · "add YOUR Voice": small and faint at the bottom, between ♪ and pause */
+.voice-row { position: fixed; left: 50%; bottom: calc(.5rem + env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: .1rem; white-space: nowrap; }
+.voice-row button { min-height: 44px; padding: 0 .45rem; background: none; border: 0; color: var(--bone); opacity: .55; font-size: clamp(.72rem, 2.6vw, .95rem); cursor: pointer;
+  display: inline-flex; align-items: center; gap: .3em; transition: opacity var(--t2) var(--ease), color var(--t2) var(--ease); }
+.voice-row button:hover, .voice-row button:focus-visible { opacity: 1; color: #ffd700; outline: none; }
+.mic-i { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+/* the voice panel: the same floating panel as "add your Home!", one step at a time */
+.voice .vstep { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; min-height: 0; padding: 0 0 .8rem; }
+.voice .vstep[hidden] { display: none; }
+.voice .vstep:not([hidden]) { animation: fade var(--t3) var(--ease); }
+.vq { margin: .6rem 1rem 0; font-size: 1.2rem; text-align: center; display: flex; gap: .45rem; align-items: center; justify-content: center; flex-wrap: wrap; }
+.vq .flag { height: 1em; }
+.vlist { list-style: none; margin: .5rem 0 0; padding: 0 .5rem; width: min(calc(100% - 1rem), 420px); flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.vlist li { display: flex; align-items: center; gap: .6rem; min-height: 48px; padding: .4rem .8rem; border-radius: .6rem; cursor: pointer; }
+.vlist li .flag { height: 1.05em; }
+.vlist li .nat { font-size: 1.05rem; font-family: "Times New Roman", Times, serif; }
+.vlist li small { opacity: .55; font-size: .8rem; margin-left: auto; text-align: right; }
+.vlist li[aria-selected="true"], .vlist li:hover { background: rgba(255, 215, 0, .09); }
+.v-rec, .v-done { justify-content: center; gap: .6rem; }
+.mic { position: relative; width: 96px; height: 96px; border-radius: 50%; border: 1px solid var(--lime); background: #050; background: rgba(50, 205, 50, .08); color: var(--lime); cursor: pointer;
+  display: grid; place-items: center; box-shadow: 0 0 1.2em var(--lime-glow); transition: background var(--t2) var(--ease); }
+.mic svg { width: 44px; height: 44px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.mic.rec { border-color: var(--red); color: var(--red); background: rgba(255, 0, 0, .1); box-shadow: 0 0 1.4em rgba(255, 0, 0, .5); animation: breathe 1.2s var(--ease) infinite alternate; }
+.mic span { position: absolute; bottom: -1.6rem; left: 0; right: 0; font-size: 1rem; color: #fff; }
+@keyframes breathe { to { transform: scale(1.06); } }
+.mic:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.voice .msg { margin: .8rem 1rem 0; min-height: 1.3em; font-size: 1rem; color: #ddd; text-align: center; }
+.voice .msg.bad { color: #ff8a8a; }
+.vbtns { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: center; }
+.vbtns .ghost { min-height: 48px; padding: .5rem 1.3rem; border-radius: 999px; border: 1px solid #444; background: none; font-size: 1.1rem; cursor: pointer; }
+.vbtns .ghost[hidden] { display: none; }
+#v-ts:empty { display: none; }
+.heard { margin: 0 1rem; min-height: 1.3em; max-width: 24rem; font-size: .95rem; color: #ffd700; opacity: .85; text-align: center; }
+#v-done-text { max-width: 22rem; outline: none; line-height: 1.4; }
+
+@media (prefers-reduced-motion: reduce) { .w.gold:not(.lt3) { background: none; color: #ffd700; -webkit-text-fill-color: #ffd700; } }
+/* Chinese, Japanese and Korean share letters, so each picks its own face by language */
+:lang(zh-Hans) { font-family: "BF hans", var(--serif); }
+:lang(zh-Hant), :lang(yue) { font-family: "BF hant", var(--serif); }
+:lang(ja) { font-family: "BF jpan", var(--serif); }
+:lang(ko) { font-family: "BF kore", var(--serif); }
+
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+.meetup { margin: .4rem 0 0; font-size: clamp(1rem, 3.6vmin, 1.25rem); color: #ddd; }
+.meetup a { color: inherit; }
+.pause { position: fixed; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom)); background: none; border: 0; color: #fff; opacity: .4; font-size: .85rem; padding: .6rem; cursor: pointer; }
+.pause { transition: opacity var(--t2) var(--ease); }
+.pause:hover, .pause:focus-visible { opacity: 1; }
+/* sound: a small faint ♪ in the corner. off until tapped; on, it glows a little */
+.sound { position: fixed; left: .5rem; bottom: calc(.5rem + env(safe-area-inset-bottom)); min-width: 44px; min-height: 44px; background: none; border: 0;
+  color: var(--bone); opacity: .3; font-size: 1.05rem; cursor: pointer; transition: opacity var(--t2) var(--ease); }
+.sound:hover, .sound:focus-visible { opacity: .8; outline: none; }
+.sound.on { opacity: .75; color: #ffd700; text-shadow: 0 0 .4em rgba(255, 215, 0, .5); }
+/* for keyboards and screen readers: the way into the language picker (pointers tap a line). shows only when focused */
+.lang-open { position: fixed; left: .5rem; top: calc(.5rem + env(safe-area-inset-top)); min-height: 44px; padding: 0 .8rem; background: #000;
+  border: 1px solid var(--green); border-radius: 999px; color: #fff; font-size: .9rem; cursor: pointer; transform: translateY(-200%); opacity: 0; }
+.lang-open:focus-visible { transform: none; opacity: 1; }
+/* the language picker: a small floating panel that rises in, the site still there round it. search on top, then
+   flag, its own name, English: the top five first, the rest scroll inside. tap outside or Esc closes it */
+.langs { width: min(85vw, 320px); max-width: none; height: auto; max-height: max(40svh, 240px); margin: auto; border: 1px solid rgba(255, 255, 255, .12); border-radius: 1rem;
+  padding: .5rem 0 .3rem; background: rgba(12, 12, 12, .78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #fff;
+  display: none; flex-direction: column; align-items: center; overflow: hidden; box-shadow: 0 .8rem 2.4rem rgba(0, 0, 0, .6); }
+.langs[open] { display: flex; animation: lift var(--t3) var(--ease); }
+.langs::backdrop { background: rgba(0, 0, 0, .25); }
+.langs .add-top { position: absolute; top: .5rem; right: .1rem; width: auto; padding: 0; z-index: 4; }
+.langs h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* named for screen readers */
+.langs .x { position: static; width: 44px; height: 44px; font-size: 1.6rem; }
+.langs .search { align-self: flex-start; width: calc(100% - 3.4rem); margin: 0 0 0 .5rem; }
+.langs .search input { font-size: 1rem; padding: .5rem .8rem; min-height: 44px; }
+@keyframes lift { from { opacity: 0; transform: translateY(1.2rem); } to { opacity: 1; transform: none; } } /* the panels ("rise" is the card's, centred on -50%) */
+.langs h2 { margin: 0; font-weight: 400; font-size: clamp(1.3rem, 5vmin, 1.8rem); color: var(--bone); }
+.langs .search input { text-align: center; }
+#lang-list { list-style: none; margin: .4rem 0 0; padding: 0 .4rem; width: 100%; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+#lang-list li { display: flex; align-items: center; gap: .6rem; min-height: 48px; padding: .4rem .8rem; border-radius: .6rem; cursor: pointer; }
+#lang-list li .flag { height: 1.05em; }
+#lang-list li .nat { font-size: 1rem; font-family: "Times New Roman", Times, serif; } /* system letters: no script font loads for the list */
+#lang-list li small { opacity: .55; font-size: .8rem; margin-left: auto; text-align: right; }
+#lang-list li.on .nat::after { content: " ♥"; color: var(--red); }
+#lang-list li.auto { border-block: 1px solid #1b1b1b; border-radius: 0; }
+#lang-list li[aria-selected="true"], #lang-list li:hover { background: rgba(255, 215, 0, .09); }
+
+/* add your home: a centered floating panel, the black site round it. tap outside or Esc closes it */
+.add {
+  width: min(90vw, 720px); height: min(70svh, 720px); max-width: none; max-height: none; margin: auto; border: 1px solid #1d1d1d; border-radius: 1.2rem; padding: 0;
+  background: #000; color: #fff; display: none; flex-direction: column; align-items: center; overflow: hidden; box-shadow: 0 1rem 3rem rgba(0, 0, 0, .7), 0 0 0 1px rgba(50, 205, 50, .08);
+}
+.add[open] { display: flex; animation: lift var(--t3) var(--ease); }
+.add::backdrop { background: rgba(0, 0, 0, .55); }
+.add-top { width: 100%; display: flex; justify-content: center; position: relative; padding: 1rem 3.5rem .2rem; }
+.add h2 { margin: 0; font-weight: 400; font-size: clamp(1.4rem, 5vmin, 2rem); color: var(--green); text-shadow: 0 0 .4em var(--glow); }
+.x { position: absolute; right: .5rem; top: .4rem; width: 48px; height: 48px; background: none; border: 0; font-size: 2rem; cursor: pointer; opacity: .8; }
+.search { position: relative; width: min(calc(100% - 1.5rem), 420px); margin-top: .6rem; z-index: 3; }
+.search input {
+  width: 100%; font: inherit; font-size: 1.1rem; padding: .65rem .9rem; border-radius: 999px;
+  background: #0d0d0d; color: #fff; border: 1px solid #333; outline: none;
+}
+.search input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(63, 155, 75, .25); }
+#results { list-style: none; margin: .3rem 0 0; padding: 0; position: absolute; left: 0; right: 0; background: #0b0b0b; border: 1px solid #222; border-radius: .8rem; overflow: hidden; }
+#results:empty { display: none; }
+#results li { padding: .6rem .9rem; cursor: pointer; display: flex; flex-wrap: wrap; column-gap: .5rem; align-items: baseline; min-height: 44px; }
+#results li .pl { align-self: center; }
+#results li small { opacity: .55; font-size: .85rem; }
+#results:not(:empty) { animation: fade var(--t2) var(--ease); }
+#results li[aria-selected="true"], #results li:hover { background: #142516; }
+.globe-wrap { flex: 1; width: 100%; display: grid; place-items: center; min-height: 0; overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 28px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(transparent, #000 28px, #000 calc(100% - 28px), transparent); }
+#globe { grid-area: 1 / 1; }
+#globe { touch-action: none; cursor: grab; max-width: 100%; max-height: 100%; }
+#globe:active { cursor: grabbing; }
+.hint { margin: 0 0 1rem; opacity: .6; font-size: .95rem; }
+/* step three: are you human? prove it ♥ (the globe steps aside) */
+.add.proving .search, .add.proving .globe-wrap, .add.proving .hint { display: none; }
+.prove { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; padding: .4rem 1rem calc(1.2rem + env(safe-area-inset-bottom)); text-align: center; min-height: 0; }
+.prove:not([hidden]) { animation: fade var(--t3) var(--ease); }
+.prove[hidden] { display: none; }
+.prove-q { margin: 0 0 .5rem; font-size: clamp(1.4rem, 6vmin, 2.2rem); outline: none; }
+.prove .msg { margin: .3rem 0; min-height: 1.3em; font-size: 1.05rem; color: #ddd; }
+.prove .msg.bad { color: #ff8a8a; }
+.paint-wrap { position: relative; width: min(62vw, 36svh, 300px); aspect-ratio: 581 / 805; }
+.paint-wrap[hidden] { display: none; }
+#paint, #v-paint { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; border-radius: .6rem; outline: none; background: #000; -webkit-user-select: none; user-select: none; }
+#paint[hidden], #v-paint[hidden] { display: none; }
+#paint:focus-visible, #v-paint:focus-visible { box-shadow: 0 0 0 2px #fff; }
+.paint-done { position: absolute; inset: 0; display: block; animation: lubdub var(--t4) var(--ease) 1; }
+.paint-done[hidden] { display: none; }
+.paint-done .heart { width: 100%; height: 100%; }
+.paint-done .heart-glow { filter: blur(10px) brightness(.554); opacity: .7; }
+.go { min-height: 48px; min-width: 9rem; padding: .55rem 1.6rem; border-radius: 999px; border: 1px solid var(--lime); background: var(--lime); color: #031a03; font-size: 1.25rem; cursor: pointer; box-shadow: 0 0 1.2em var(--lime-glow); }
+.go { transition: opacity var(--t2) var(--ease); }
+.go:disabled { opacity: .35; box-shadow: none; cursor: default; }
+.go:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.fine.quiet { opacity: .5; margin-top: .3rem !important; }
+.field { display: block !important; margin: 0 0 .2rem; }
+.field label { display: block; font-size: 1rem; margin-bottom: .35rem; }
+.field label small { display: inline; font-size: .85rem; }
+.pick {
+  position: absolute; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  width: min(calc(100% - 1.5rem), 420px); background: #0b0b0b; border: 1px solid #263; border-radius: 1rem; padding: .9rem 1rem; text-align: center;
+}
+.pick:not([hidden]) { animation: rise var(--t3) var(--ease); }
+@keyframes rise { from { opacity: 0; transform: translate(-50%, 14px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.pick p { margin: 0 0 .7rem; font-size: 1.4rem; }
+.pick p.more { margin: -.4rem 0 .7rem; font-size: .95rem; opacity: .6; }
+.pick p.more:empty { display: none; }
+.names li.picked { color: var(--lime); }
+.pick small { display: block; font-size: .9rem; opacity: .6; margin-top: .15rem; }
+.pick div { display: flex; gap: .5rem; justify-content: center; }
+.pick button { min-height: 44px; padding: .5rem 1.1rem; border-radius: 999px; border: 1px solid var(--green); background: var(--green); color: #fff; font-size: 1.05rem; cursor: pointer; }
+.pick button.ghost { background: none; border-color: #444; }
+.pick button:disabled { opacity: .5; }
+.pick { max-height: calc(100svh - 8rem); overflow-y: auto; }
+.pick .msg { margin: 0 0 .6rem; min-height: 1.3em; font-size: 1rem; color: #ddd; }
+.pick .msg.bad { color: #ff8a8a; }
+.names { list-style: none; margin: 0 0 .8rem; padding: .2rem 0; max-height: min(30svh, 14rem); overflow-y: auto; font-size: 1.1rem; overscroll-behavior: contain; }
+.names li { padding: .25rem 0; }
+.names:empty { display: none; }
+.pick div { flex-wrap: wrap; }
+#nm { width: 100%; font: inherit; font-size: 1.15rem; padding: .6rem .9rem; margin-bottom: .4rem; border-radius: 999px; background: #0d0d0d; color: #fff; border: 1px solid #333; outline: none; text-align: center; }
+#nm:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(63, 155, 75, .25); }
+.fine { margin: .8rem 0 0 !important; font-size: .9rem !important; opacity: .75; }
+.fine a { color: inherit; }
+.linkish { background: none !important; border: 0 !important; padding: .6rem .2rem !important; min-height: 44px; color: inherit !important; font-size: inherit !important; text-decoration: underline; cursor: pointer; }
+#ts:empty { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+.search input::-webkit-search-cancel-button { filter: grayscale(1) brightness(1.6); }
+
+@media (max-width: 420px) { .voice-row { bottom: calc(3.5rem + env(safe-area-inset-bottom)); } } /* above ♪ and pause on a phone */

@@ -1,0 +1,1987 @@
+{
+ "_about": "six lines in each language: be kind be true / be silly be you / follow your passion / listen to your heart / spread love and make art <3 / be free. warm, not literal. lowercase where the script has case, no punctuation, \"<3\" kept as is. reviewed:false = not yet checked by a native speaker.",
+ "en": {
+  "name": "English",
+  "english": "English",
+  "tag": "en",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "be kind be true",
+   "be silly be you",
+   "follow your passion",
+   "listen to your heart",
+   "spread love and make art <3",
+   "be free"
+  ]
+ },
+ "es": {
+  "name": "español",
+  "english": "Spanish",
+  "tag": "es",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "sé amable sé real",
+   "sé ocurrente sé tú",
+   "sigue tu pasión",
+   "escucha a tu corazón",
+   "reparte amor y haz arte <3",
+   "sé libre"
+  ]
+ },
+ "fr": {
+  "name": "français",
+  "english": "French",
+  "tag": "fr",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "sois tendre sois sincère",
+   "sois drôle sois toi",
+   "suis ta passion",
+   "écoute ton cœur",
+   "aime fort et crée <3",
+   "sois libre"
+  ]
+ },
+ "pt": {
+  "name": "português",
+  "english": "Portuguese",
+  "tag": "pt",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "seja gentil seja de verdade",
+   "seja leve seja você",
+   "siga sua paixão",
+   "escute seu coração",
+   "espalhe amor e faça arte <3",
+   "seja livre"
+  ]
+ },
+ "de": {
+  "name": "Deutsch",
+  "english": "German",
+  "tag": "de",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "sei lieb sei echt",
+   "sei verrückt sei du",
+   "folge deiner leidenschaft",
+   "hör auf dein herz",
+   "verschenk liebe und mach kunst <3",
+   "sei frei"
+  ]
+ },
+ "it": {
+  "name": "italiano",
+  "english": "Italian",
+  "tag": "it",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "sii gentile sii sincero",
+   "sii buffo sii te",
+   "segui la tua passione",
+   "ascolta il tuo cuore",
+   "spargi amore e crea arte <3",
+   "sii libero"
+  ]
+ },
+ "nl": {
+  "name": "Nederlands",
+  "english": "Dutch",
+  "tag": "nl",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "wees lief wees echt",
+   "wees gek wees jezelf",
+   "volg je passie",
+   "luister naar je hart",
+   "deel liefde en maak kunst <3",
+   "wees vrij"
+  ]
+ },
+ "pl": {
+  "name": "polski",
+  "english": "Polish",
+  "tag": "pl",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "bądź dobry bądź prawdziwy",
+   "bądź szalony bądź sobą",
+   "idź za swoją pasją",
+   "słuchaj swojego serca",
+   "dziel się miłością i twórz sztukę <3",
+   "bądź wolny"
+  ]
+ },
+ "ro": {
+  "name": "română",
+  "english": "Romanian",
+  "tag": "ro",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "fii bun fii sincer",
+   "fii trăsnit fii tu",
+   "urmează pasiunea ta",
+   "ascultă inima ta",
+   "dăruiește iubire și fă artă <3",
+   "fii liber"
+  ]
+ },
+ "tr": {
+  "name": "Türkçe",
+  "english": "Turkish",
+  "tag": "tr",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "nazik ol gerçek ol",
+   "deli dolu ol kendin ol",
+   "tutkunun peşinden git",
+   "kalbini dinle",
+   "sevgi saç sanat yap <3",
+   "özgür ol"
+  ]
+ },
+ "vi": {
+  "name": "Tiếng Việt",
+  "english": "Vietnamese",
+  "tag": "vi",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "hãy tử tế hãy chân thật",
+   "hãy nhí nhảnh hãy là chính mình",
+   "theo đuổi đam mê",
+   "lắng nghe trái tim",
+   "lan tỏa yêu thương và sáng tạo <3",
+   "hãy tự do"
+  ]
+ },
+ "id": {
+  "name": "Bahasa Indonesia",
+  "english": "Indonesian",
+  "tag": "id",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "jadilah baik jadilah jujur",
+   "jadilah konyol jadilah dirimu",
+   "kejar gairahmu",
+   "dengarkan hatimu",
+   "tebar cinta dan berkarya <3",
+   "jadilah bebas"
+  ]
+ },
+ "ms": {
+  "name": "Bahasa Melayu",
+  "english": "Malay",
+  "tag": "ms",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "jadilah baik jadilah jujur",
+   "jadilah lucu jadilah diri sendiri",
+   "kejar minatmu",
+   "dengar kata hatimu",
+   "sebarkan kasih dan hasilkan seni <3",
+   "jadilah bebas"
+  ]
+ },
+ "sw": {
+  "name": "Kiswahili",
+  "english": "Swahili",
+  "tag": "sw",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "kuwa mwema kuwa mkweli",
+   "kuwa mcheshi kuwa wewe",
+   "fuata shauku yako",
+   "sikiliza moyo wako",
+   "eneza upendo na ubunifu <3",
+   "kuwa huru"
+  ]
+ },
+ "fil": {
+  "name": "Filipino",
+  "english": "Filipino",
+  "tag": "fil",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "maging mabait maging totoo",
+   "maging makulit maging ikaw",
+   "sundan ang hilig mo",
+   "pakinggan ang puso mo",
+   "magmahal at lumikha ng sining <3",
+   "maging malaya"
+  ]
+ },
+ "ceb": {
+  "name": "Cebuano",
+  "english": "Cebuano",
+  "tag": "ceb",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "pagmabination pagmatinuoron",
+   "pagkalingaw pagkaikaw gyud",
+   "sunda ang imong damgo",
+   "paminawa ang imong kasingkasing",
+   "ipakatap ang gugma ug buhat ug arte <3",
+   "pagkagawasnon"
+  ]
+ },
+ "ha": {
+  "name": "Hausa",
+  "english": "Hausa",
+  "tag": "ha",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "ka kyautata ka zama mai gaskiya",
+   "ka yi raha ka zama kanka",
+   "bi burin zuciyarka",
+   "saurari zuciyarka",
+   "yaɗa ƙauna ka yi fasaha <3",
+   "ka zama mai ƴanci"
+  ]
+ },
+ "yo": {
+  "name": "Yorùbá",
+  "english": "Yoruba",
+  "tag": "yo",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "jẹ́ onínúure jẹ́ olóòótọ́",
+   "ṣe yẹ̀yẹ́ jẹ́ ara rẹ",
+   "tẹ̀lé ohun tí o nífẹ̀ẹ́",
+   "fetí sí ọkàn rẹ",
+   "tan ìfẹ́ kálẹ̀ kí o ṣe iṣẹ́ ọnà <3",
+   "wà ní òmìnira"
+  ]
+ },
+ "ig": {
+  "name": "Igbo",
+  "english": "Igbo",
+  "tag": "ig",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "nwee obiọma kwuo eziokwu",
+   "bụrụ onye ọchị bụrụ onwe gị",
+   "soro agụụ obi gị",
+   "gee obi gị ntị",
+   "gbasaa ịhụnanya mee nka <3",
+   "nwere onwe gị"
+  ]
+ },
+ "pcm": {
+  "name": "Naijá",
+  "english": "Nigerian Pidgin",
+  "tag": "pcm",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "dey kind dey real",
+   "dey jolly be yourself",
+   "follow wetin you love",
+   "hear wetin your heart dey talk",
+   "spread love make art <3",
+   "dey free"
+  ]
+ },
+ "jv": {
+  "name": "Basa Jawa",
+  "english": "Javanese",
+  "tag": "jv",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "dadia becik dadia jujur",
+   "dadia lucu dadia awakmu dhéwé",
+   "uberen karepmu",
+   "rungokna atimu",
+   "sebarna tresna lan gawea seni <3",
+   "dadia bébas"
+  ]
+ },
+ "su": {
+  "name": "Basa Sunda",
+  "english": "Sundanese",
+  "tag": "su",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "sing bageur sing jujur",
+   "sing lucu sing jadi diri sorangan",
+   "udag karesep anjeun",
+   "dangukeun haté anjeun",
+   "sebarkeun kanyaah jeung jieun seni <3",
+   "sing bébas"
+  ]
+ },
+ "uz": {
+  "name": "oʻzbekcha",
+  "english": "Uzbek",
+  "tag": "uz",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "mehribon boʻl rostgoʻy boʻl",
+   "quvnoq boʻl oʻzing boʻl",
+   "orzuing ortidan bor",
+   "yuragingni tingla",
+   "mehr ula va sanʼat yarat <3",
+   "erkin boʻl"
+  ]
+ },
+ "az": {
+  "name": "azərbaycanca",
+  "english": "Azerbaijani",
+  "tag": "az",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "mehriban ol səmimi ol",
+   "şən ol özün ol",
+   "ehtirasının ardınca get",
+   "ürəyini dinlə",
+   "sevgi payla sənət yarat <3",
+   "azad ol"
+  ]
+ },
+ "tk": {
+  "name": "türkmençe",
+  "english": "Turkmen",
+  "tag": "tk",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "mähirli bol dogruçyl bol",
+   "şadyýan bol özüň bol",
+   "höwesiňe eýer",
+   "ýüregiňi diňle",
+   "söýgi paýla sungat döret <3",
+   "azat bol"
+  ]
+ },
+ "ku": {
+  "name": "Kurdî",
+  "english": "Kurdish (Kurmanji)",
+  "tag": "ku",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "dilovan be rast be",
+   "henekbaz be tu bi xwe be",
+   "li pey hewesa xwe here",
+   "guh bide dilê xwe",
+   "evînê belav bike û hunerê biafirîne <3",
+   "azad be"
+  ]
+ },
+ "so": {
+  "name": "Soomaali",
+  "english": "Somali",
+  "tag": "so",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "naxariis yeelo run ahaw",
+   "maad badnaw naftaada ahaw",
+   "raac hamigaaga",
+   "dhageyso qalbigaaga",
+   "jacayl faafi farshaxan samee <3",
+   "xor ahaw"
+  ]
+ },
+ "om": {
+  "name": "Afaan Oromoo",
+  "english": "Oromo",
+  "tag": "om",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "gaarii taʼi dhugaa taʼi",
+   "qoosaa taʼi ofuma kee taʼi",
+   "fedhii kee hordofi",
+   "onnee kee dhagaʼi",
+   "jaalala facaasi aartii hojjedhu <3",
+   "bilisa taʼi"
+  ]
+ },
+ "zu": {
+  "name": "isiZulu",
+  "english": "Zulu",
+  "tag": "zu",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "yiba nomusa yiba qotho",
+   "yiba nehlaya yiba nguwe",
+   "landela intshisekelo yakho",
+   "lalela inhliziyo yakho",
+   "sakaza uthando wenze ubuciko <3",
+   "khululeka"
+  ]
+ },
+ "xh": {
+  "name": "isiXhosa",
+  "english": "Xhosa",
+  "tag": "xh",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "yiba nobubele yiba nyani",
+   "yiba nobumnandi yiba nguwe",
+   "landela umnqweno wakho",
+   "mamela intliziyo yakho",
+   "sasaza uthando wenze ubugcisa <3",
+   "khululeka"
+  ]
+ },
+ "af": {
+  "name": "Afrikaans",
+  "english": "Afrikaans",
+  "tag": "af",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "wees gaaf wees eg",
+   "wees mal wees jouself",
+   "volg jou passie",
+   "luister na jou hart",
+   "deel liefde uit en maak kuns <3",
+   "wees vry"
+  ]
+ },
+ "st": {
+  "name": "Sesotho",
+  "english": "Southern Sotho",
+  "tag": "st",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "eba mosa eba wa nnete",
+   "eba le metlae eba wena",
+   "latela takatso ya hao",
+   "mamela pelo ya hao",
+   "hasanya lerato o etse bonono <3",
+   "eba ya lokolohileng"
+  ]
+ },
+ "tn": {
+  "name": "Setswana",
+  "english": "Tswana",
+  "tag": "tn",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "nna pelonomi nna boammaaruri",
+   "nna le metlae nna wena",
+   "latela keletso ya gago",
+   "reetsa pelo ya gago",
+   "anamisa lorato o dire botsweretshi <3",
+   "nna gololesegile"
+  ]
+ },
+ "nso": {
+  "name": "Sesotho sa Leboa",
+  "english": "Northern Sotho",
+  "tag": "nso",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "eba le botho eba wa nnete",
+   "eba le metlae eba wena",
+   "latela kganyogo ya gago",
+   "theeletša pelo ya gago",
+   "phatlalatša lerato o dire bokgabo <3",
+   "eba wa lokologa"
+  ]
+ },
+ "sn": {
+  "name": "chiShona",
+  "english": "Shona",
+  "tag": "sn",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "iva nemoyo munyoro iva wechokwadi",
+   "iva nemafaro iva iwe",
+   "tevera chido chako",
+   "teerera moyo wako",
+   "paradzira rudo uite unyanzvi <3",
+   "iva wakasununguka"
+  ]
+ },
+ "ny": {
+  "name": "Chichewa",
+  "english": "Chichewa",
+  "tag": "ny",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "khala wachifundo khala woona",
+   "khala woseketsa khala iwe mwini",
+   "tsatira zokhumba zako",
+   "mvera mtima wako",
+   "falitsa chikondi upange luso <3",
+   "khala womasuka"
+  ]
+ },
+ "rw": {
+  "name": "Ikinyarwanda",
+  "english": "Kinyarwanda",
+  "tag": "rw",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "ba umunyampuhwe ba inyangamugayo",
+   "ishime ube wowe",
+   "kurikira ibyo ukunda",
+   "umva umutima wawe",
+   "sakaza urukundo ukore ubuhanzi <3",
+   "ba uwigenga"
+  ]
+ },
+ "rn": {
+  "name": "Ikirundi",
+  "english": "Rundi",
+  "tag": "rn",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "ba umunyakigongwe ba umunyakuri",
+   "ishimire ube wewe nyene",
+   "kurikira ivyo ukunda",
+   "umviriza umutima wawe",
+   "sabagiza urukundo ukore ubuhanzi <3",
+   "ba uwidegemvya"
+  ]
+ },
+ "lg": {
+  "name": "Luganda",
+  "english": "Ganda",
+  "tag": "lg",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "beera wa kisa beera wa mazima",
+   "beera wa ssanyu beera ggwe",
+   "goberera ebikunyumira",
+   "wuliriza omutima gwo",
+   "sasaanya okwagala era yiiya <3",
+   "beera wa ddembe"
+  ]
+ },
+ "mg": {
+  "name": "Malagasy",
+  "english": "Malagasy",
+  "tag": "mg",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "mba ho tsara fanahy mba ho marina",
+   "mba ho mahatsikaiky mba ho ianao",
+   "araho ny nofinofinao",
+   "henoy ny fonao",
+   "ampielezo ny fitiavana ary mamorona zavakanto <3",
+   "mba ho afaka"
+  ]
+ },
+ "ak": {
+  "name": "Twi",
+  "english": "Twi",
+  "tag": "ak",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "yɛ ayamye yɛ nokware",
+   "di agorɔ yɛ wo ara wo ho",
+   "di wo akɔnnɔ akyi",
+   "tie wo koma",
+   "trɛw ɔdɔ mu na yɛ adwinni <3",
+   "fa wo ho"
+  ]
+ },
+ "ee": {
+  "name": "Eʋegbe",
+  "english": "Ewe",
+  "tag": "ee",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "nɔ dɔmenyotɔ nɔ nyateƒetɔ",
+   "nɔ dzidzɔtɔ nye wò ŋutɔ",
+   "dze wò didi yome",
+   "ɖo to wò dzi",
+   "kaka lɔlɔ̃ ɖe go eye nàwɔ aɖaŋu <3",
+   "nɔ ablɔɖe me"
+  ]
+ },
+ "wo": {
+  "name": "Wolof",
+  "english": "Wolof",
+  "tag": "wo",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "nekkal ku baax nekkal ku dëgg",
+   "nekkal ku bég nekkal yaw",
+   "toppal sa yéene",
+   "déggal sa xol",
+   "wasaarel mbëggeel defal liggéey bu rafet <3",
+   "moomal sa bopp"
+  ]
+ },
+ "bm": {
+  "name": "Bamanankan",
+  "english": "Bambara",
+  "tag": "bm",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "kɛ hinɛbaga ye kɛ tiɲɛtigi ye",
+   "nisɔndiya kɛ i yɛrɛ ye",
+   "tugu i nege kɔ",
+   "lamɛn i dusukun",
+   "jɛnsɛn kanu ani ka seko dila <3",
+   "kɛ hɔrɔn ye"
+  ]
+ },
+ "ff": {
+  "name": "Fulfulde",
+  "english": "Fula",
+  "tag": "ff",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "wonu moƴƴo wonu goonga",
+   "wonu bee jamma wonu aan",
+   "jokku ko yiɗ ɗaa",
+   "heɗo ɓernde maa",
+   "saakto giggol waɗ mbaawka <3",
+   "wonu dimo"
+  ]
+ },
+ "ln": {
+  "name": "lingála",
+  "english": "Lingala",
+  "tag": "ln",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "zalá na boboto zalá na bosembo",
+   "sepelá zalá yo moko",
+   "landá mposa na yo",
+   "yoká motema na yo",
+   "panzá bolingo salá makambo ya kitoko <3",
+   "zalá na bonsomi"
+  ]
+ },
+ "ht": {
+  "name": "kreyòl ayisyen",
+  "english": "Haitian Creole",
+  "tag": "ht",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "rete janti rete vre",
+   "fè tenten rete ou menm",
+   "swiv pasyon ou",
+   "koute kè ou",
+   "simen lanmou fè atizay <3",
+   "rete lib"
+  ]
+ },
+ "qu": {
+  "name": "runasimi",
+  "english": "Quechua",
+  "tag": "qu",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "munakuq kay chiqap kay",
+   "kusisqa kay qam kikiyki kay",
+   "munasqaykita qatiy",
+   "sunquykita uyariy",
+   "kuyakuyta rakiy sumaq ruraykunata ruray <3",
+   "kacharisqa kay"
+  ]
+ },
+ "gn": {
+  "name": "avañeʼẽ",
+  "english": "Guarani",
+  "tag": "gn",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "eiko porã eiko añete",
+   "evyʼa ha eiko ndeichaite",
+   "ehapykueho nde mbaʼepota",
+   "ehendu nde korasõ",
+   "emyasãi mborayhu ha ejapo arte <3",
+   "eiko sãsóme"
+  ]
+ },
+ "ca": {
+  "name": "català",
+  "english": "Catalan",
+  "tag": "ca",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "sigues amable sigues autèntic",
+   "sigues boig sigues tu",
+   "segueix la teva passió",
+   "escolta el teu cor",
+   "escampa amor i fes art <3",
+   "sigues lliure"
+  ]
+ },
+ "gl": {
+  "name": "galego",
+  "english": "Galician",
+  "tag": "gl",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "sé amable sé auténtico",
+   "sé tolo sé ti",
+   "segue a túa paixón",
+   "escoita o teu corazón",
+   "espalla amor e fai arte <3",
+   "sé libre"
+  ]
+ },
+ "eu": {
+  "name": "euskara",
+  "english": "Basque",
+  "tag": "eu",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "izan atsegina izan egiazkoa",
+   "izan zoroa izan zu zeu",
+   "jarraitu zure pasioari",
+   "entzun zure bihotza",
+   "zabaldu maitasuna eta egin artea <3",
+   "izan aske"
+  ]
+ },
+ "cs": {
+  "name": "čeština",
+  "english": "Czech",
+  "tag": "cs",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "buď laskavý buď opravdový",
+   "buď praštěný buď sám sebou",
+   "jdi za svou vášní",
+   "poslouchej své srdce",
+   "rozdávej lásku a tvoř umění <3",
+   "buď svobodný"
+  ]
+ },
+ "sk": {
+  "name": "slovenčina",
+  "english": "Slovak",
+  "tag": "sk",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "buď láskavý buď úprimný",
+   "buď trochu šibnutý buď sám sebou",
+   "choď za svojou vášňou",
+   "počúvaj svoje srdce",
+   "rozdávaj lásku a tvor umenie <3",
+   "buď slobodný"
+  ]
+ },
+ "hu": {
+  "name": "magyar",
+  "english": "Hungarian",
+  "tag": "hu",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "légy kedves légy igaz",
+   "légy bolondos légy önmagad",
+   "kövesd a szenvedélyed",
+   "hallgass a szívedre",
+   "szórd a szeretetet és alkoss <3",
+   "légy szabad"
+  ]
+ },
+ "sv": {
+  "name": "svenska",
+  "english": "Swedish",
+  "tag": "sv",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "var snäll var äkta",
+   "var tokig var du",
+   "följ din passion",
+   "lyssna på ditt hjärta",
+   "sprid kärlek och skapa konst <3",
+   "var fri"
+  ]
+ },
+ "da": {
+  "name": "dansk",
+  "english": "Danish",
+  "tag": "da",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "vær sød vær ægte",
+   "vær skør vær dig",
+   "følg din passion",
+   "lyt til dit hjerte",
+   "spred kærlighed og skab kunst <3",
+   "vær fri"
+  ]
+ },
+ "nb": {
+  "name": "norsk",
+  "english": "Norwegian",
+  "tag": "nb",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "vær snill vær ekte",
+   "vær tullete vær deg",
+   "følg lidenskapen din",
+   "lytt til hjertet ditt",
+   "spre kjærlighet og lag kunst <3",
+   "vær fri"
+  ]
+ },
+ "fi": {
+  "name": "suomi",
+  "english": "Finnish",
+  "tag": "fi",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "ole kiltti ole aito",
+   "ole hassu ole sinä",
+   "seuraa intohimoasi",
+   "kuuntele sydäntäsi",
+   "levitä rakkautta ja tee taidetta <3",
+   "ole vapaa"
+  ]
+ },
+ "is": {
+  "name": "íslenska",
+  "english": "Icelandic",
+  "tag": "is",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "vertu góð vertu sönn",
+   "vertu flippuð vertu þú",
+   "fylgdu ástríðunni",
+   "hlustaðu á hjartað",
+   "dreifðu ást og skapaðu list <3",
+   "vertu frjáls"
+  ]
+ },
+ "et": {
+  "name": "eesti",
+  "english": "Estonian",
+  "tag": "et",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "ole hea ole päris",
+   "ole veider ole sina",
+   "järgi oma kirge",
+   "kuula oma südant",
+   "jaga armastust ja loo kunsti <3",
+   "ole vaba"
+  ]
+ },
+ "lv": {
+  "name": "latviešu",
+  "english": "Latvian",
+  "tag": "lv",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "esi labs esi īsts",
+   "esi trakulīgs esi tu",
+   "seko savai kaislībai",
+   "klausies savā sirdī",
+   "dāvini mīlestību un radi mākslu <3",
+   "esi brīvs"
+  ]
+ },
+ "lt": {
+  "name": "lietuvių",
+  "english": "Lithuanian",
+  "tag": "lt",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "būk geras būk tikras",
+   "būk pašėlęs būk savimi",
+   "sek savo aistrą",
+   "klausyk savo širdies",
+   "dalink meilę ir kurk meną <3",
+   "būk laisvas"
+  ]
+ },
+ "hr": {
+  "name": "hrvatski",
+  "english": "Croatian",
+  "tag": "hr",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "budi dobar budi iskren",
+   "budi luckast budi svoj",
+   "slijedi svoju strast",
+   "slušaj svoje srce",
+   "širi ljubav i stvaraj umjetnost <3",
+   "budi slobodan"
+  ]
+ },
+ "bs": {
+  "name": "bosanski",
+  "english": "Bosnian",
+  "tag": "bs",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "budi dobar budi iskren",
+   "budi šašav budi svoj",
+   "slijedi svoju strast",
+   "slušaj svoje srce",
+   "širi ljubav i stvaraj umjetnost <3",
+   "budi slobodan"
+  ]
+ },
+ "sl": {
+  "name": "slovenščina",
+  "english": "Slovenian",
+  "tag": "sl",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "bodi prijazen bodi pristen",
+   "bodi nor bodi ti",
+   "sledi svoji strasti",
+   "poslušaj svoje srce",
+   "širi ljubezen in ustvarjaj umetnost <3",
+   "bodi svoboden"
+  ]
+ },
+ "sq": {
+  "name": "shqip",
+  "english": "Albanian",
+  "tag": "sq",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "ji i mirë ji i vërtetë",
+   "ji i çmendur ji vetvetja",
+   "ndiq pasionin tënd",
+   "dëgjo zemrën tënde",
+   "përhap dashuri dhe krijo art <3",
+   "ji i lirë"
+  ]
+ },
+ "ga": {
+  "name": "Gaeilge",
+  "english": "Irish",
+  "tag": "ga",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "bí cineálta bí fíor",
+   "bí craiceáilte bí tú féin",
+   "lean do phaisean",
+   "éist le do chroí",
+   "scaip grá agus déan ealaín <3",
+   "bí saor"
+  ]
+ },
+ "cy": {
+  "name": "Cymraeg",
+  "english": "Welsh",
+  "tag": "cy",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "bydd yn garedig bydd yn driw",
+   "bydd yn wirion bydd yn ti dy hun",
+   "dilyna dy angerdd",
+   "gwranda ar dy galon",
+   "rhanna gariad a chreu celf <3",
+   "bydd yn rhydd"
+  ]
+ },
+ "mt": {
+  "name": "Malti",
+  "english": "Maltese",
+  "tag": "mt",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "kun ġentili kun veru",
+   "kun miġnun kun int",
+   "segwi dak li tħobb",
+   "isma qalbek",
+   "xerred imħabba u agħmel arti <3",
+   "kun ħieles"
+  ]
+ },
+ "lb": {
+  "name": "Lëtzebuergesch",
+  "english": "Luxembourgish",
+  "tag": "lb",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "sief léif sief éierlech",
+   "sief verréckt sief du",
+   "folleg denger passioun",
+   "lauschter op däin häerz",
+   "deel léift a maach konscht <3",
+   "sief fräi"
+  ]
+ },
+ "mi": {
+  "name": "te reo Māori",
+  "english": "Māori",
+  "tag": "mi",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "kia atawhai kia pono",
+   "kia hātakēhi kia ko koe anō",
+   "whāia tō manako",
+   "whakarongo ki tō ngākau",
+   "horahia te aroha me te toi <3",
+   "kia herekore"
+  ]
+ },
+ "sm": {
+  "name": "gagana Sāmoa",
+  "english": "Samoan",
+  "tag": "sm",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "ia agalelei ia faamaoni",
+   "ia malie ia o oe lava",
+   "mulimuli i mea e te fiafia ai",
+   "faalogo i lou loto",
+   "faasalalau le alofa ma fai ni ata <3",
+   "ia saoloto"
+  ]
+ },
+ "to": {
+  "name": "lea fakatonga",
+  "english": "Tongan",
+  "tag": "to",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "anga lelei mo moʻoni",
+   "fakaoli pea ko koe pe",
+   "muimui ki hoʻo holi",
+   "fanongo ki ho loto",
+   "vahevahe ʻa e ʻofa mo e ʻaati <3",
+   "tauʻatāina"
+  ]
+ },
+ "fj": {
+  "name": "vosa vakaviti",
+  "english": "Fijian",
+  "tag": "fj",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "mo yalovinaka mo dina",
+   "mo veiwaliwali mo iko ga",
+   "muria na ka o taleitaka",
+   "rogoca na lomamu",
+   "vakatetea na loloma ka buli iyaloyalo <3",
+   "mo galala"
+  ]
+ },
+ "tpi": {
+  "name": "Tok Pisin",
+  "english": "Tok Pisin",
+  "tag": "tpi",
+  "script": "Latn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "yu mas gutpela yu mas tru",
+   "amamas na stap olsem yu yet",
+   "bihainim laik bilong yu",
+   "harim bel bilong yu",
+   "soim laikim na wokim ol naispela samting <3",
+   "stap fri"
+  ]
+ },
+ "ru": {
+  "name": "русский",
+  "english": "Russian",
+  "tag": "ru",
+  "script": "Cyrl",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "будь добрым будь настоящим",
+   "дурачься будь собой",
+   "следуй своей страсти",
+   "слушай своё сердце",
+   "дари любовь и твори <3",
+   "будь свободным"
+  ]
+ },
+ "uk": {
+  "name": "українська",
+  "english": "Ukrainian",
+  "tag": "uk",
+  "script": "Cyrl",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "будь добрим будь щирим",
+   "будь кумедним будь собою",
+   "іди за своєю пристрастю",
+   "слухай своє серце",
+   "даруй любов і твори мистецтво <3",
+   "будь вільним"
+  ]
+ },
+ "be": {
+  "name": "беларуская",
+  "english": "Belarusian",
+  "tag": "be",
+  "script": "Cyrl",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "будзь добрым будзь шчырым",
+   "будзь вясёлым будзь сабой",
+   "ідзі за сваёй марай",
+   "слухай сваё сэрца",
+   "дары любоў і твары мастацтва <3",
+   "будзь вольным"
+  ]
+ },
+ "bg": {
+  "name": "български",
+  "english": "Bulgarian",
+  "tag": "bg",
+  "script": "Cyrl",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "бъди добър бъди истински",
+   "бъди луд бъди себе си",
+   "следвай страстта си",
+   "слушай сърцето си",
+   "разпръсквай любов и твори изкуство <3",
+   "бъди свободен"
+  ]
+ },
+ "sr": {
+  "name": "српски",
+  "english": "Serbian",
+  "tag": "sr",
+  "script": "Cyrl",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "буди добар буди искрен",
+   "буди луцкаст буди свој",
+   "прати своју страст",
+   "слушај своје срце",
+   "шири љубав и стварај уметност <3",
+   "буди слободан"
+  ]
+ },
+ "mk": {
+  "name": "македонски",
+  "english": "Macedonian",
+  "tag": "mk",
+  "script": "Cyrl",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "биди добар биди искрен",
+   "биди луцкаст биди свој",
+   "следи ја својата страст",
+   "слушај го своето срце",
+   "шири љубов и создавај уметност <3",
+   "биди слободен"
+  ]
+ },
+ "kk": {
+  "name": "қазақша",
+  "english": "Kazakh",
+  "tag": "kk",
+  "script": "Cyrl",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "мейірімді бол шынайы бол",
+   "көңілді бол өзің бол",
+   "арманыңның соңынан ер",
+   "жүрегіңді тыңда",
+   "махаббат тарат өнер жаса <3",
+   "еркін бол"
+  ]
+ },
+ "ky": {
+  "name": "кыргызча",
+  "english": "Kyrgyz",
+  "tag": "ky",
+  "script": "Cyrl",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "боорукер бол чынчыл бол",
+   "шайыр бол өзүң бол",
+   "кумарыңдын артынан бар",
+   "жүрөгүңдү ук",
+   "сүйүү тарат көркөм чыгарма жарат <3",
+   "эркин бол"
+  ]
+ },
+ "tg": {
+  "name": "тоҷикӣ",
+  "english": "Tajik",
+  "tag": "tg",
+  "script": "Cyrl",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "меҳрубон бош ростгӯ бош",
+   "шӯх бош худат бош",
+   "аз паи орзуят рав",
+   "ба дилат гӯш деҳ",
+   "меҳр пошу ҳунар офар <3",
+   "озод бош"
+  ]
+ },
+ "mn": {
+  "name": "монгол",
+  "english": "Mongolian",
+  "tag": "mn",
+  "script": "Cyrl",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "эелдэг бай үнэнч бай",
+   "хөгжилтэй бай өөрөөрөө бай",
+   "хүсэл тэмүүллээ дага",
+   "зүрхээ сонс",
+   "хайр түгээж урлаг бүтээ <3",
+   "эрх чөлөөтэй бай"
+  ]
+ },
+ "tt": {
+  "name": "татарча",
+  "english": "Tatar",
+  "tag": "tt",
+  "script": "Cyrl",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "игелекле бул ихлас бул",
+   "шаян бул үзең бул",
+   "хыялың артыннан бар",
+   "йөрәгеңне тыңла",
+   "мәхәббәт тарат сәнгать иҗат ит <3",
+   "азат бул"
+  ]
+ },
+ "el": {
+  "name": "ελληνικά",
+  "english": "Greek",
+  "tag": "el",
+  "script": "Grek",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "να είσαι καλός να είσαι αληθινός",
+   "να είσαι τρελός να είσαι εσύ",
+   "ακολούθα το πάθος σου",
+   "άκου την καρδιά σου",
+   "σκόρπα αγάπη και φτιάξε τέχνη <3",
+   "να είσαι ελεύθερος"
+  ]
+ },
+ "ar": {
+  "name": "العربية",
+  "english": "Arabic",
+  "tag": "ar",
+  "script": "Arab",
+  "dir": "rtl",
+  "reviewed": false,
+  "lines": [
+   "كن لطيفا كن صادقا",
+   "كن مرحا كن نفسك",
+   "اتبع شغفك",
+   "استمع إلى قلبك",
+   "انشر الحب واصنع الفن <3",
+   "كن حرا"
+  ]
+ },
+ "ur": {
+  "name": "اردو",
+  "english": "Urdu",
+  "tag": "ur",
+  "script": "Arab",
+  "dir": "rtl",
+  "reviewed": false,
+  "lines": [
+   "مہربان بنو سچے بنو",
+   "شوخ بنو اپنے جیسے بنو",
+   "اپنے شوق کے پیچھے چلو",
+   "اپنے دل کی سنو",
+   "محبت پھیلاؤ اور فن تخلیق کرو <3",
+   "آزاد رہو"
+  ]
+ },
+ "fa": {
+  "name": "فارسی",
+  "english": "Persian",
+  "tag": "fa",
+  "script": "Arab",
+  "dir": "rtl",
+  "reviewed": false,
+  "lines": [
+   "مهربان باش راستگو باش",
+   "شیطون باش خودت باش",
+   "دنبال شوقت برو",
+   "به دلت گوش کن",
+   "عشق بپاش و هنر بساز <3",
+   "آزاد باش"
+  ]
+ },
+ "ps": {
+  "name": "پښتو",
+  "english": "Pashto",
+  "tag": "ps",
+  "script": "Arab",
+  "dir": "rtl",
+  "reviewed": false,
+  "lines": [
+   "مهربان اوسه رښتینی اوسه",
+   "خوشحاله اوسه خپل ځان اوسه",
+   "د خپل شوق پسې لاړ شه",
+   "خپل زړه ته غوږ ونیسه",
+   "مینه خپره کړه او هنر جوړ کړه <3",
+   "آزاد اوسه"
+  ]
+ },
+ "sd": {
+  "name": "سنڌي",
+  "english": "Sindhi",
+  "tag": "sd",
+  "script": "Arab",
+  "dir": "rtl",
+  "reviewed": false,
+  "lines": [
+   "مهربان ٿيءُ سچو ٿيءُ",
+   "مزاحيه ٿيءُ پاڻ ٿيءُ",
+   "پنهنجي شوق پٺيان هل",
+   "پنهنجي دل جي ٻڌ",
+   "پيار ڦهلاءِ ۽ فن ٺاھ <3",
+   "آزاد ٿيءُ"
+  ]
+ },
+ "ug": {
+  "name": "ئۇيغۇرچە",
+  "english": "Uyghur",
+  "tag": "ug",
+  "script": "Arab",
+  "dir": "rtl",
+  "reviewed": false,
+  "lines": [
+   "ئاقكۆڭۈل بول سەمىمىي بول",
+   "قىزىقچى بول ئۆزۈڭ بول",
+   "قىزغىنلىقىڭغا ئەگەش",
+   "قەلبىڭنى ئاڭلا",
+   "مۇھەببەت تارقات سەنئەت يارات <3",
+   "ئەركىن بول"
+  ]
+ },
+ "ckb": {
+  "name": "کوردی",
+  "english": "Kurdish (Sorani)",
+  "tag": "ckb",
+  "script": "Arab",
+  "dir": "rtl",
+  "reviewed": false,
+  "lines": [
+   "میهرەبان بە ڕاستگۆ بە",
+   "گاڵتەچی بە خۆت بە",
+   "دوای خولیاکەت بکەوە",
+   "گوێ لە دڵت بگرە",
+   "خۆشەویستی بڵاوبکەرەوە و هونەر دروست بکە <3",
+   "ئازاد بە"
+  ]
+ },
+ "he": {
+  "name": "עברית",
+  "english": "Hebrew",
+  "tag": "he",
+  "script": "Hebr",
+  "dir": "rtl",
+  "reviewed": false,
+  "lines": [
+   "תהיו טובים תהיו אמיתיים",
+   "תהיו מצחיקים תהיו אתם",
+   "לכו אחרי התשוקה שלכם",
+   "הקשיבו ללב שלכם",
+   "הפיצו אהבה ועשו אמנות <3",
+   "תהיו חופשיים"
+  ]
+ },
+ "hi": {
+  "name": "हिन्दी",
+  "english": "Hindi",
+  "tag": "hi",
+  "script": "Deva",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "दयालु बनो सच्चे बनो",
+   "मस्तमौला बनो खुद जैसे बनो",
+   "अपने जुनून के पीछे चलो",
+   "अपने दिल की सुनो",
+   "प्यार बाँटो और कला रचो <3",
+   "आज़ाद रहो"
+  ]
+ },
+ "mr": {
+  "name": "मराठी",
+  "english": "Marathi",
+  "tag": "mr",
+  "script": "Deva",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "दयाळू व्हा खरे व्हा",
+   "खोडकर व्हा स्वतःसारखे व्हा",
+   "आवडीचा पाठलाग करा",
+   "तुमच्या मनाचं ऐका",
+   "प्रेम पसरवा आणि कला घडवा <3",
+   "मुक्त व्हा"
+  ]
+ },
+ "ne": {
+  "name": "नेपाली",
+  "english": "Nepali",
+  "tag": "ne",
+  "script": "Deva",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "दयालु बन साँचो बन",
+   "रमाइलो बन आफू जस्तै बन",
+   "आफ्नो रहर पछ्याऊ",
+   "आफ्नो मनको कुरा सुन",
+   "माया फैलाऊ र कला सिर्जना गर <3",
+   "स्वतन्त्र बन"
+  ]
+ },
+ "mai": {
+  "name": "मैथिली",
+  "english": "Maithili",
+  "tag": "mai",
+  "script": "Deva",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "दयालु बनू सच्चा बनू",
+   "मस्त रहू अपने सन बनू",
+   "अपन लगन के पाछाँ चलू",
+   "अपन मोनक बात सुनू",
+   "प्रेम बाँटू आ कला रचू <3",
+   "मुक्त रहू"
+  ]
+ },
+ "bho": {
+  "name": "भोजपुरी",
+  "english": "Bhojpuri",
+  "tag": "bho",
+  "script": "Deva",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "दयालु बनीं सच्चा बनीं",
+   "मस्त रहीं अपने जइसन रहीं",
+   "आपन शौक के पीछे चलीं",
+   "आपन दिल के सुनीं",
+   "प्यार बाँटीं आ कला रचीं <3",
+   "आजाद रहीं"
+  ]
+ },
+ "bn": {
+  "name": "বাংলা",
+  "english": "Bangla",
+  "tag": "bn",
+  "script": "Beng",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "দয়ালু হও সত্যি হও",
+   "পাগলাটে হও নিজের মতো হও",
+   "নিজের নেশার পেছনে ছোটো",
+   "মনের কথা শোনো",
+   "ভালোবাসা ছড়াও আর শিল্প গড়ো <3",
+   "মুক্ত হও"
+  ]
+ },
+ "as": {
+  "name": "অসমীয়া",
+  "english": "Assamese",
+  "tag": "as",
+  "script": "Beng",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "দয়ালু হোৱা সঁচা হোৱা",
+   "ধেমেলীয়া হোৱা নিজৰ দৰে হোৱা",
+   "নিজৰ হেঁপাহৰ পিছে পিছে যোৱা",
+   "হৃদয়ৰ কথা শুনা",
+   "মৰম বিলাই কলা সৃষ্টি কৰা <3",
+   "মুক্ত হোৱা"
+  ]
+ },
+ "pa": {
+  "name": "ਪੰਜਾਬੀ",
+  "english": "Punjabi",
+  "tag": "pa",
+  "script": "Guru",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "ਦਿਆਲੂ ਬਣੋ ਸੱਚੇ ਬਣੋ",
+   "ਮੌਜੀ ਬਣੋ ਆਪਣੇ ਵਰਗੇ ਬਣੋ",
+   "ਆਪਣੇ ਸ਼ੌਕ ਦੇ ਪਿੱਛੇ ਚੱਲੋ",
+   "ਆਪਣੇ ਦਿਲ ਦੀ ਸੁਣੋ",
+   "ਪਿਆਰ ਵੰਡੋ ਤੇ ਕਲਾ ਰਚੋ <3",
+   "ਆਜ਼ਾਦ ਰਹੋ"
+  ]
+ },
+ "gu": {
+  "name": "ગુજરાતી",
+  "english": "Gujarati",
+  "tag": "gu",
+  "script": "Gujr",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "દયાળુ બનો સાચા બનો",
+   "મોજીલા બનો પોતાના જેવા બનો",
+   "તમારા શોખને અનુસરો",
+   "તમારા દિલની વાત સાંભળો",
+   "પ્રેમ ફેલાવો અને કલા સર્જો <3",
+   "મુક્ત બનો"
+  ]
+ },
+ "or": {
+  "name": "ଓଡ଼ିଆ",
+  "english": "Odia",
+  "tag": "or",
+  "script": "Orya",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "ଦୟାଳୁ ହୁଅ ସଚ୍ଚା ହୁଅ",
+   "ମଜାଳିଆ ହୁଅ ନିଜ ଭଳି ହୁଅ",
+   "ନିଜ ଆଗ୍ରହର ପଛରେ ଯାଅ",
+   "ନିଜ ହୃଦୟର କଥା ଶୁଣ",
+   "ପ୍ରେମ ବାଣ୍ଟ ଆଉ କଳା ଗଢ଼ <3",
+   "ମୁକ୍ତ ହୁଅ"
+  ]
+ },
+ "ta": {
+  "name": "தமிழ்",
+  "english": "Tamil",
+  "tag": "ta",
+  "script": "Taml",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "அன்பாக இரு உண்மையாக இரு",
+   "குறும்பாக இரு நீயாக இரு",
+   "உன் ஆர்வத்தைப் பின்தொடர்",
+   "உன் இதயத்தைக் கேள்",
+   "அன்பைப் பரப்பு கலையைப் படை <3",
+   "சுதந்திரமாக இரு"
+  ]
+ },
+ "te": {
+  "name": "తెలుగు",
+  "english": "Telugu",
+  "tag": "te",
+  "script": "Telu",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "దయగా ఉండు నిజాయితీగా ఉండు",
+   "సరదాగా ఉండు నీలా ఉండు",
+   "నీ అభిరుచిని అనుసరించు",
+   "నీ మనసు మాట విను",
+   "ప్రేమను పంచు కళను సృష్టించు <3",
+   "స్వేచ్ఛగా ఉండు"
+  ]
+ },
+ "kn": {
+  "name": "ಕನ್ನಡ",
+  "english": "Kannada",
+  "tag": "kn",
+  "script": "Knda",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "ದಯೆಯಿಂದಿರು ನಿಜವಾಗಿರು",
+   "ತುಂಟನಾಗಿರು ನೀನಾಗಿರು",
+   "ನಿನ್ನ ಆಸಕ್ತಿಯನ್ನು ಹಿಂಬಾಲಿಸು",
+   "ನಿನ್ನ ಮನಸ್ಸಿನ ಮಾತು ಕೇಳು",
+   "ಪ್ರೀತಿ ಹಂಚು ಕಲೆ ರಚಿಸು <3",
+   "ಸ್ವತಂತ್ರವಾಗಿರು"
+  ]
+ },
+ "ml": {
+  "name": "മലയാളം",
+  "english": "Malayalam",
+  "tag": "ml",
+  "script": "Mlym",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "ദയയുള്ളവരാകൂ സത്യസന്ധരാകൂ",
+   "കുസൃതിയാകൂ നീയായിരിക്കൂ",
+   "നിന്റെ ഇഷ്ടങ്ങളെ പിന്തുടരൂ",
+   "നിന്റെ ഹൃദയം കേൾക്കൂ",
+   "സ്നേഹം പരത്തൂ കല സൃഷ്ടിക്കൂ <3",
+   "സ്വതന്ത്രരാകൂ"
+  ]
+ },
+ "si": {
+  "name": "සිංහල",
+  "english": "Sinhala",
+  "tag": "si",
+  "script": "Sinh",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "කරුණාවන්ත වෙන්න අවංක වෙන්න",
+   "විහිළුකාර වෙන්න ඔබ ඔබම වෙන්න",
+   "ඔබේ ආශාව පසුපස යන්න",
+   "ඔබේ හදවතට සවන් දෙන්න",
+   "ආදරය බෙදන්න කලාව නිර්මාණය කරන්න <3",
+   "නිදහස් වෙන්න"
+  ]
+ },
+ "th": {
+  "name": "ไทย",
+  "english": "Thai",
+  "tag": "th",
+  "script": "Thai",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "ใจดีเข้าไว้ จริงใจเข้าไว้",
+   "ทะเล้นบ้าง เป็นตัวเองเสมอ",
+   "ตามหาสิ่งที่รัก",
+   "ฟังเสียงหัวใจ",
+   "ส่งต่อความรัก และสร้างสรรค์ศิลปะ <3",
+   "เป็นอิสระ"
+  ]
+ },
+ "lo": {
+  "name": "ລາວ",
+  "english": "Lao",
+  "tag": "lo",
+  "script": "Laoo",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "ເປັນຄົນໃຈດີ ເປັນຄົນຈິງໃຈ",
+   "ມ່ວນຊື່ນ ເປັນຕົວເອງ",
+   "ຕິດຕາມສິ່ງທີ່ຮັກ",
+   "ຟັງສຽງຫົວໃຈ",
+   "ແບ່ງປັນຄວາມຮັກ ແລະ ສ້າງສັນສິລະປະ <3",
+   "ເປັນອິດສະຫຼະ"
+  ]
+ },
+ "km": {
+  "name": "ខ្មែរ",
+  "english": "Khmer",
+  "tag": "km",
+  "script": "Khmr",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "ចិត្តល្អ ស្មោះត្រង់",
+   "លេងសើច ជាខ្លួនឯង",
+   "ដើរតាមចំណង់ចំណូលចិត្ត",
+   "ស្តាប់បេះដូងខ្លួនឯង",
+   "ចែករំលែកក្តីស្រលាញ់ និងបង្កើតសិល្បៈ <3",
+   "មានសេរីភាព"
+  ]
+ },
+ "my": {
+  "name": "မြန်မာ",
+  "english": "Burmese",
+  "tag": "my",
+  "script": "Mymr",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "ကြင်နာပါ ရိုးသားပါ",
+   "ပျော်ပျော်နေပါ ကိုယ့်လိုနေပါ",
+   "ကိုယ်နှစ်သက်ရာကို လိုက်ပါ",
+   "နှလုံးသားကို နားထောင်ပါ",
+   "မေတ္တာဖြန့်ဝေပြီး အနုပညာဖန်တီးပါ <3",
+   "လွတ်လပ်ပါစေ"
+  ]
+ },
+ "zh": {
+  "name": "中文",
+  "english": "Mandarin Chinese",
+  "tag": "zh-Hans",
+  "script": "Hans",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "要善良 要真诚",
+   "要调皮 要做自己",
+   "追随你的热爱",
+   "倾听你的心",
+   "传递爱 创造艺术 <3",
+   "自由自在"
+  ]
+ },
+ "zh-Hant": {
+  "name": "繁體中文",
+  "english": "Chinese (Traditional)",
+  "tag": "zh-Hant",
+  "script": "Hant",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "要善良 要真誠",
+   "要調皮 要做自己",
+   "追隨你的熱愛",
+   "傾聽你的心",
+   "傳遞愛 創造藝術 <3",
+   "自由自在"
+  ]
+ },
+ "yue": {
+  "name": "粵語",
+  "english": "Cantonese",
+  "tag": "yue-Hant",
+  "script": "Hant",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "要善良 要真心",
+   "要癲吓 做返自己",
+   "跟住你嘅熱誠走",
+   "聽吓你個心",
+   "散播愛 搞藝術 <3",
+   "自由自在"
+  ]
+ },
+ "ja": {
+  "name": "日本語",
+  "english": "Japanese",
+  "tag": "ja",
+  "script": "Jpan",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "やさしく 正直に",
+   "ふざけて 自分らしく",
+   "好きなことを追いかけて",
+   "心の声を聞いて",
+   "愛を広げて アートをつくろう <3",
+   "自由に"
+  ]
+ },
+ "ko": {
+  "name": "한국어",
+  "english": "Korean",
+  "tag": "ko",
+  "script": "Kore",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "다정하게 진실하게",
+   "엉뚱하게 너답게",
+   "열정을 따라가",
+   "마음의 소리를 들어",
+   "사랑을 나누고 예술을 만들어 <3",
+   "자유롭게"
+  ]
+ },
+ "am": {
+  "name": "አማርኛ",
+  "english": "Amharic",
+  "tag": "am",
+  "script": "Ethi",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "ደግ ሁን እውነተኛ ሁን",
+   "ተጫዋች ሁን ራስህን ሁን",
+   "ፍላጎትህን ተከተል",
+   "ልብህን አዳምጥ",
+   "ፍቅርን አስፋፋ ጥበብንም ፍጠር <3",
+   "ነፃ ሁን"
+  ]
+ },
+ "ti": {
+  "name": "ትግርኛ",
+  "english": "Tigrinya",
+  "tag": "ti",
+  "script": "Ethi",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "ሕያዋይ ኩን ሓቀኛ ኩን",
+   "ተዋዛያይ ኩን ንርእስኻ ኩን",
+   "ድሌትካ ስዓብ",
+   "ልብኻ ስማዕ",
+   "ፍቕሪ ዘርግሕ ስነጥበብ ፍጠር <3",
+   "ናጻ ኩን"
+  ]
+ },
+ "ka": {
+  "name": "ქართული",
+  "english": "Georgian",
+  "tag": "ka",
+  "script": "Geor",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "იყავი კეთილი იყავი გულწრფელი",
+   "იყავი ხალისიანი იყავი შენ თვითონ",
+   "მიჰყევი შენს გატაცებას",
+   "მოუსმინე შენს გულს",
+   "გაავრცელე სიყვარული და შექმენი ხელოვნება <3",
+   "იყავი თავისუფალი"
+  ]
+ },
+ "hy": {
+  "name": "հայերեն",
+  "english": "Armenian",
+  "tag": "hy",
+  "script": "Armn",
+  "dir": "ltr",
+  "reviewed": false,
+  "lines": [
+   "եղիր բարի եղիր անկեղծ",
+   "եղիր զվարթ եղիր ինքդ",
+   "հետևիր քո կրքին",
+   "լսիր քո սիրտը",
+   "տարածիր սեր և ստեղծիր արվեստ <3",
+   "եղիր ազատ"
+  ]
+ }
+}

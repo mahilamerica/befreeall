@@ -1,0 +1,7 @@
+Noto Serif (Devanagari, Bengali, Gurmukhi, Gujarati, Oriya, Tamil, Telugu, Kannada, Malayalam, Sinhala,
+Thai, Lao, Khmer, Myanmar, Ethiopic, Georgian, Armenian, Hebrew), Noto Naskh Arabic and Noto Serif CJK
+(JP, SC, TC, KR), SIL Open Font License 1.1 (LICENSE).
+From https://github.com/notofonts/notofonts.github.io and https://github.com/notofonts/noto-cjk
+Subset with fonttools pyftsubset to WOFF2: each non-CJK file keeps its whole Unicode block (so local place
+names render), the CJK files keep only the characters of the six lines in public/i18n/messages.json.
+Renamed bf-<script>.woff2; glyphs unchanged.

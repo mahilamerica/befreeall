@@ -1,0 +1,19 @@
+{
+  "name": "befreeall",
+  "version": "1.0.0",
+  "description": "be free: the one-screen site for befreeall.com",
+  "scripts": {
+    "dev": "node scripts/dev-config.mjs && wrangler dev -c wrangler.dev.jsonc --var MOCK:1",
+    "dev:live": "wrangler dev",
+    "db:local": "wrangler d1 migrations apply befreeall --local",
+    "db:remote": "wrangler d1 migrations apply befreeall --remote",
+    "deploy": "wrangler deploy",
+    "test": "playwright test"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "wrangler": "^4.172.1"
+  },
+  "private": true
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "befreeall",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/"] },
+  "workers_dev": true,
+  // befreeall.com (www redirects). befreeaustin.com is Mahil's own austin site, kept separate
+  "routes": [
+    { "pattern": "befreeall.com", "custom_domain": true },
+    { "pattern": "www.befreeall.com", "custom_domain": true }
+  ],
+  // "add YOUR Voice" recordings. make it once: npx wrangler r2 bucket create befreeall-voices
+  "r2_buckets": [
+    { "binding": "VOICES", "bucket_name": "befreeall-voices" }
+  ],
+  // speech to text for voices (Workers AI whisper, in your Cloudflare account)
+  "ai": { "binding": "AI" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "befreeall", "database_id": "REPLACE_WITH_YOUR_D1_ID" }
+  ]
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:">
+<title>be free · admin</title>
+<style>
+  body { margin: 0; background: #000; color: #fff; font: 1.05rem/1.4 "Times New Roman", Times, serif; padding: 1.5rem 1rem 4rem; }
+  main { max-width: 40rem; margin: 0 auto; }
+  h1, h2 { font-weight: 400; margin: 0 0 1rem; }
+  input, button { font: inherit; min-height: 44px; border-radius: 999px; padding: .4rem 1rem; }
+  input { background: #0d0d0d; color: #fff; border: 1px solid #333; width: min(100%, 22rem); }
+  button { background: none; color: #fff; border: 1px solid #444; cursor: pointer; }
+  button.del { border-color: #a33; color: #ff8a8a; }
+  ul { list-style: none; padding: 0; margin: 1rem 0; }
+  li { display: flex; gap: .8rem; align-items: center; justify-content: space-between; padding: .5rem 0; border-bottom: 1px solid #1a1a1a; }
+  small { opacity: .55; }
+  #msg { min-height: 1.4em; color: #ddd; }
+</style>
+</head>
+<body>
+<main>
+  <h1>be free · admin</h1>
+  <form id="login">
+    <label for="key">admin key</label><br>
+    <input id="key" type="password" autocomplete="current-password" required>
+    <button type="submit">open</button>
+  </form>
+  <p id="msg" role="status"></p>
+  <ul id="list" aria-label="people, newest first"></ul>
+  <button id="more" type="button" hidden>load more</button>
+  <h2 id="vh" hidden>voices</h2>
+  <ul id="voices" aria-label="voices, newest first"></ul>
+</main>
+<script type="module">
+  const $ = (s) => document.querySelector(s);
+  let key = sessionStorage.getItem('befree.admin') || '', oldest = 0;
+  const call = (path, init = {}) => fetch(path, { ...init, headers: { authorization: `Bearer ${key}` }, cache: 'no-store' });
+  const say = (t) => ($('#msg').textContent = t);
+
+  async function load(more = false) {
+    const r = await call(`/api/admin/people${more ? `?before=${oldest}` : ''}`);
+    if (r.status === 401) { sessionStorage.removeItem('befree.admin'); $('#login').hidden = false; return say('wrong key'); }
+    if (!r.ok) return say('couldn’t load. try again');
+    const rows = await r.json();
+    sessionStorage.setItem('befree.admin', key);
+    $('#login').hidden = true;
+    if (!more) $('#list').replaceChildren();
+    for (const p of rows) {
+      const li = document.createElement('li');
+      const text = document.createElement('span');
+      text.append(`${p.place.toLowerCase()} · ${p.name ?? '(no name)'} `);
+      const when = document.createElement('small');
+      when.textContent = new Date(p.created_at).toLocaleString();
+      text.append(when);
+      const del = Object.assign(document.createElement('button'), { type: 'button', className: 'del', textContent: 'delete' });
+      del.setAttribute('aria-label', `delete ${p.name ?? 'person without a name'} in ${p.place}`);
+      del.onclick = async () => {
+        if (!confirm(`delete ${p.name ?? '(no name)'} in ${p.place}?`)) return;
+        const d = await call(`/api/admin/people/${p.id}`, { method: 'DELETE' });
+        if (d.ok || d.status === 404) { li.remove(); say('deleted'); } else say('couldn’t delete. try again');
+      };
+      li.append(text, del);
+      $('#list').append(li);
+      oldest = p.id;
+    }
+    $('#more').hidden = rows.length < 100;
+    if (!more) loadVoices();
+    say(!more && !rows.length ? 'nobody yet' : '');
+  }
+  // voices: listen, delete (and approve, if VOICES_HOLD is on)
+  const region = new Intl.DisplayNames(['en'], { type: 'region' }), language = new Intl.DisplayNames(['en'], { type: 'language' });
+  let audio = null;
+  async function loadVoices() {
+    const r = await call('/api/admin/voices');
+    if (!r.ok) return;
+    const rows = await r.json();
+    $('#vh').hidden = false;
+    $('#voices').replaceChildren();
+    for (const v of rows) {
+      const li = document.createElement('li');
+      const text = document.createElement('span');
+      text.append(`${region.of(v.cc.toUpperCase()).toLowerCase()} · ${language.of(v.lang).toLowerCase()} · ${(v.ms / 1000).toFixed(1)}s ${v.status === 'ok' ? '' : '(waiting) '}`);
+      const when = document.createElement('small');
+      when.textContent = new Date(v.created_at).toLocaleString();
+      text.append(when);
+      if (v.text) text.append(Object.assign(document.createElement('div'), { textContent: `“${v.text}”` }));
+      const btn = (t, cls = '') => Object.assign(document.createElement('button'), { type: 'button', textContent: t, className: cls });
+      const play = btn('listen');
+      play.onclick = async () => {
+        audio?.pause();
+        const a = await call(`/api/admin/voices/${v.id}/audio`);
+        if (!a.ok) return say('couldn’t load it');
+        audio = new Audio(URL.createObjectURL(await a.blob()));
+        audio.play();
+      };
+      const del = btn('delete', 'del');
+      del.onclick = async () => {
+        if (!confirm('delete this voice?')) return;
+        const d = await call(`/api/admin/voices/${v.id}`, { method: 'DELETE' });
+        if (d.ok || d.status === 404) { li.remove(); say('deleted'); } else say('couldn’t delete. try again');
+      };
+      const box = document.createElement('span');
+      box.append(play, ' ', del);
+      if (v.status !== 'ok') {
+        const ok = btn('approve');
+        ok.onclick = async () => { if ((await call(`/api/admin/voices/${v.id}/approve`, { method: 'POST' })).ok) { ok.remove(); say('approved'); } };
+        box.append(' ', ok);
+      }
+      li.append(text, box);
+      $('#voices').append(li);
+    }
+    if (!rows.length) $('#voices').append(Object.assign(document.createElement('li'), { textContent: 'no voices yet' }));
+  }
+  $('#login').addEventListener('submit', (e) => { e.preventDefault(); key = $('#key').value.trim(); $('#key').value = ''; load(); });
+  $('#more').addEventListener('click', () => load(true));
+  if (key) load();
+</script>
+</body>
+</html>

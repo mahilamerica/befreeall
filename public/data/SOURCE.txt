@@ -1,0 +1,2 @@
+Natural Earth (public domain, naturalearthdata.com) via world-atlas 2.0.2 (ISC): countries-110m/50m/10m.json
+states-10m.json: Natural Earth 10m admin-1 states/provinces lines, simplified to 8% with mapshaper, TopoJSON object "adm1"
