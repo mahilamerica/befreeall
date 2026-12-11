@@ -132,7 +132,7 @@ button { font: inherit; color: inherit; }
 /* the welcome voice's own toggle, beside ♪: a tiny mic, gold when on */
 .welcome { position: fixed; left: 3rem; bottom: calc(.5rem + env(safe-area-inset-bottom)); min-width: 44px; min-height: 44px; background: none; border: 0;
   color: var(--bone); opacity: .3; cursor: pointer; display: grid; place-items: center; transition: opacity var(--t2) var(--ease); }
-.welcome[hidden] { display: none; }
+.welcome[hidden], .mic[hidden] { display: none; }
 .welcome.on { opacity: .75; color: #ffd700; }
 .welcome:hover, .welcome:focus-visible { opacity: 1; outline: none; }
 /* the mic: a small round button at the bottom center. recording: red, a ring fills over the 9 seconds;

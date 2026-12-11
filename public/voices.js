@@ -60,7 +60,11 @@ export function createVoices({ sound, every = 9000, deviceToken, humanToken }) {
     caption([welcome], b.duration * 1000);
     src.onended = () => { if (welcomeSrc === src) welcomeSrc = null; };
   }
-  fetch('api/voices').then((r) => (r.ok ? r.json() : [])).then((v) => {
+  let off = false; // no voice storage on this site (x-voices: off): no mic, no stage
+  fetch('api/voices').then((r) => {
+    if (r.headers.get('x-voices') === 'off') { off = true; clearTimeout(poll); mic.hidden = true; return []; }
+    return r.ok ? r.json() : [];
+  }).then((v) => {
     welcome = v.find((x) => x.f) || null;
     wBtn.hidden = !welcome;
     greet();
@@ -71,12 +75,13 @@ export function createVoices({ sound, every = 9000, deviceToken, humanToken }) {
   let last = null, poll = 0;
   async function listen() {
     clearTimeout(poll);
-    if (document.hidden) return;
+    if (off || document.hidden) return;
     try {
       const r = await fetch(`api/voices/live${last == null ? '' : `?after=${last}`}`, { cache: 'no-store' });
       if (r.ok) {
         const j = await r.json();
         const fresh = last == null ? [] : j.voices;   // you arrived just now: the stage starts from here
+        if (r.headers.get('x-voices') === 'off') { off = true; mic.hidden = true; return; }
         last = j.last;
         if (fresh.length) play(fresh);                // missed it (sound off, away)? it's gone: that's live
       }

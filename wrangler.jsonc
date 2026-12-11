@@ -10,10 +10,9 @@
     { "pattern": "befreeall.com", "custom_domain": true },
     { "pattern": "www.befreeall.com", "custom_domain": true }
   ],
-  // "add YOUR Voice" recordings. make it once: npx wrangler r2 bucket create befreeall-voices
-  "r2_buckets": [
-    { "binding": "VOICES", "bucket_name": "befreeall-voices" }
-  ],
+  // no R2 bucket: the live room stores no audio, so the old /classic voice clips are off (worker.js voicesOff).
+  // to bring them back: npx wrangler r2 bucket create befreeall-voices, then add
+  // "r2_buckets": [{ "binding": "VOICES", "bucket_name": "befreeall-voices" }]
   // the live room: who's speaking (one Durable Object for the world). audio goes through Cloudflare Realtime:
   // make an SFU app in the dashboard (Realtime → SFU), put its App ID here and its token in the CALLS_APP_TOKEN secret
   "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }] },
@@ -22,6 +21,6 @@
   // speech to text for voices (Workers AI whisper, in your Cloudflare account)
   "ai": { "binding": "AI" },
   "d1_databases": [
-    { "binding": "DB", "database_name": "befreeall", "database_id": "REPLACE_WITH_YOUR_D1_ID" }
+    { "binding": "DB", "database_name": "befreeall", "database_id": "5123590a-bd0c-4d84-a1e7-dfbfee108f9a" }
   ]
 }

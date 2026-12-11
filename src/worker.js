@@ -57,6 +57,7 @@ export default {
       const people = url.pathname.match(/^\/api\/places\/([^/]{1,40})\/people$/);
       if (people && req.method === 'GET') return await listPeople(decodeURIComponent(people[1]), env);
       if (url.pathname.startsWith('/api/room/')) return await room(req, url, env);
+      if (!env.VOICES && (url.pathname === '/api/voices' || url.pathname.startsWith('/api/voices/'))) return voicesOff(req, url);
       if (url.pathname === '/api/voices' && req.method === 'GET') return await listVoices(env);
       if (url.pathname === '/api/voices/live' && req.method === 'GET') return await liveVoices(url, env);
       if (url.pathname === '/api/voices' && req.method === 'POST') return await addVoice(req, env);
@@ -451,6 +452,15 @@ async function transcribe(env, buf) {
   } catch (e) { console.error('whisper', e); return null; }
 }
 
+// no R2 bucket (befreeall.com): the live room stores no audio, so the /classic voice clips are off. the list and the
+// stage answer empty with x-voices: off (classic.html then hides its mic), adding one is 410, a clip is 404
+function voicesOff(req, url) {
+  const off = { 'cache-control': 'no-store', 'x-voices': 'off' };
+  if (req.method !== 'GET') return json({ error: 'voices are closed' }, 410, off);
+  if (url.pathname === '/api/voices') return json([], 200, off);
+  if (url.pathname === '/api/voices/live') return json({ last: 0, voices: [] }, 200, off);
+  return json({ error: 'not found' }, 404, off);
+}
 // the welcome only: every other voice is live, once (below)
 async function listVoices(env) {
   const { results } = await env.DB.prepare("SELECT id, cc, lang, text, featured AS f FROM voices WHERE status = 'ok' AND featured = 1 LIMIT 1").all();
