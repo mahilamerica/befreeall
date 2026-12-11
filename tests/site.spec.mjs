@@ -99,7 +99,7 @@ test.beforeEach(async ({ page }) => { await outside(page); });
 // ---------- the main screen ----------
 test('intro, still heart, hover and tap open instagram', async ({ page }) => {
   const errors = watch(page);
-  await page.goto('/');
+  await page.goto('/classic');
   await expect(page.locator('.be [aria-hidden] span:not(.w)')).toHaveCount(7);
   await expect.poll(() => page.locator('#place').evaluate((el) => +getComputedStyle(el).opacity), { timeout: 26_000 }).toBe(1);
   await expect(page.locator('#place img')).toHaveCount(0);              // the main row shows no flag
@@ -125,7 +125,7 @@ test('intro, still heart, hover and tap open instagram', async ({ page }) => {
 
 test('opening: five lines type one after another, then be free, the heart, the place; all on one screen', async ({ page }) => {
   const errors = watch(page);
-  await page.goto('/');
+  await page.goto('/classic');
   // the moment each part first shows (and finishes), measured in the page
   const seen = await page.evaluate(() => new Promise((done) => {
     const op = (el) => +getComputedStyle(el).opacity;
@@ -219,7 +219,7 @@ test('the place changes every 9s; with only austin it stays', async ({ page }) =
   let list = [austin];
   await page.route(/\/api\/places$/, (r) => r.fulfill({ json: list }));
   await page.clock.install();
-  await page.goto('/');
+  await page.goto('/classic');
   await page.clock.runFor(20_000);                       // the intro ends (19.4s), places load
   await page.waitForTimeout(300);
   await page.clock.runFor(40_000);
@@ -258,7 +258,7 @@ test('sound: on from the start, quiet until the first tap; then a soft note per 
     if (window.webkitAudioContext) window.webkitAudioContext = Wrapped;
   });
   const audio = () => page.evaluate(() => window.audio);
-  await page.goto('/');
+  await page.goto('/classic');
   const btn = page.locator('#sound');
   await expect(btn).toBeVisible();
   await expect(btn).toHaveText('♪');
@@ -294,7 +294,7 @@ test('sound: on from the start, quiet until the first tap; then a soft note per 
 test('reduced motion: everything simply shows', async ({ page }) => {
   const errors = watch(page);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/classic');
   expect(await page.locator('#place').evaluate((el) => +getComputedStyle(el).opacity)).toBe(1);
   for (const el of await page.locator('.say, .be [aria-hidden] span:not(.w), #heart').all()) expect(await el.evaluate((e) => +getComputedStyle(e).opacity)).toBe(1);
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
@@ -349,7 +349,7 @@ test('language follows the place: english, urdu (right to left), japanese, hindi
   page.on('request', (r) => { if (/vendor\/noto\//.test(r.url())) fonts.push(r.url().split('/').pop()); });
   await page.route(/\/api\/places$/, (r) => r.fulfill({ json: PLACES }));
   await page.clock.install();
-  await page.goto('/');
+  await page.goto('/classic');
   await page.clock.runFor(20_000);
   await page.waitForTimeout(300);
   // austin: english in Times New Roman, no script font fetched
@@ -411,7 +411,7 @@ const picker = (page) => ({
 
 test('floating panels: the picker and "add your Home!" float over the site; tap outside or Esc closes; the place glows forest green', async ({ page }) => {
   const errors = watch(page);
-  await page.goto('/');
+  await page.goto('/classic');
   const vw = page.viewportSize().width, vh = page.viewportSize().height;
   const corner = async () => { await page.mouse.click(4, vh - 4); };
   // the language picker: small, see-through, search on top, the top five first and the rest scroll inside
@@ -457,7 +457,7 @@ test('floating panels: the picker and "add your Home!" float over the site; tap 
 
 test('language picker: a combobox, most spoken first, filters with every letter, ignores accents', async ({ page }) => {
   const errors = watch(page);
-  await page.goto('/');
+  await page.goto('/classic');
   await expect(page.locator('#lang')).toHaveCount(0);                     // the corner menu is gone
   const p = picker(page);
   await p.open();
@@ -516,7 +516,7 @@ test('language picker: a combobox, most spoken first, filters with every letter,
 test('choosing a language replays the typewriter intro in it; auto follows the place again', async ({ page }) => {
   const errors = watch(page);
   await page.route(/\/api\/places$/, (r) => r.fulfill({ json: PLACES }));
-  await page.goto('/');
+  await page.goto('/classic');
   await expect.poll(() => page.locator('#place').evaluate((el) => +getComputedStyle(el).opacity), { timeout: 26_000 }).toBe(1);
   const p = picker(page);
   await p.open();
@@ -546,7 +546,7 @@ test('choosing a language replays the typewriter intro in it; auto follows the p
 
 test('gold touch: a shimmer runs through a word; the <3 is always gold', async ({ page }) => {
   const errors = watch(page);
-  await page.goto('/');
+  await page.goto('/classic');
   const word = page.locator('.says .say').first().locator('.w').nth(1);   // "kind"
   await expect.poll(() => word.evaluate((w) => +getComputedStyle(w.querySelector('span')).opacity)).toBe(1);
   if (isPhone(page)) await word.tap({ noWaitAfter: true }).catch(() => {}); else await word.hover();
@@ -575,7 +575,7 @@ test('gold touch: a shimmer runs through a word; the <3 is always gold', async (
 test(`all ${CODES.length} languages fit on one screen`, async ({ page }) => {
   const errors = watch(page);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/classic');
   const p = picker(page);
   const bad = [];
   for (const code of CODES) {
@@ -592,7 +592,7 @@ test(`all ${CODES.length} languages fit on one screen`, async ({ page }) => {
 // ---------- add your home ----------
 test('search takes letters only, in any language', async ({ page, request }) => {
   const errors = watch(page);
-  await page.goto('/');
+  await page.goto('/classic');
   await openAdd(page);
   const q = page.locator('#q');
   await q.click();
@@ -628,7 +628,7 @@ test('search takes letters only, in any language', async ({ page, request }) => 
 test('globe: drag, zoom, tap a place', async ({ page }) => {
   const errors = watch(page);
   await page.route(/\/api\/pins$/, (r) => r.fulfill({ json: [] })); // no beating hearts, so a still globe is a still canvas
-  await page.goto('/');
+  await page.goto('/classic');
   await openAdd(page);
   const g = page.locator('#globe');
   // how many pixels clearly moved since the last look. the water shimmers on its own (and shows faintly through the
@@ -676,7 +676,7 @@ test('globe: drag, zoom, tap a place', async ({ page }) => {
 test('add: paint the heart, flick the dart, tap your heart pin, close and reopen', async ({ page }) => {
   freeIp();
   const errors = watch(page);
-  await page.goto('/');
+  await page.goto('/classic');
   await openAdd(page);
   await pick(page, 'kar', 'Karachi');
   await page.fill('#nm', "o'neil");
@@ -710,7 +710,7 @@ test('add: paint the heart, flick the dart, tap your heart pin, close and reopen
 test('add: no name, drag and let go', async ({ page }) => {
   freeIp();
   const errors = watch(page);
-  await page.goto('/');
+  await page.goto('/classic');
   await openAdd(page);
   await pick(page, 'tok', 'Tokyo');
   await page.click('#next');
@@ -726,7 +726,7 @@ test('add: no name, drag and let go', async ({ page }) => {
 test('add: keyboard only, paint with keys, throw with space', async ({ page }) => {
   freeIp();
   const errors = watch(page);
-  await page.goto('/');
+  await page.goto('/classic');
   await openAdd(page);
   await page.focus('#q');
   await page.keyboard.type('lond');
@@ -755,7 +755,7 @@ test('drawing the heart is the only check: no smile, no camera, no MediaPipe', a
   const errors = watch(page);
   const asked = [];
   page.on('request', (r) => asked.push(r.url()));
-  await page.goto('/');
+  await page.goto('/classic');
   await openAdd(page);
   await pick(page, 'hou', 'Houston');
   await page.click('#next');
@@ -784,7 +784,7 @@ test('search resting: an empty list and a quiet note, the globe still works', as
   const errors = watch(page, { allowNet: true });
   let mode = 'resting';
   await page.route(/\/api\/search/, (r) => (mode === 'resting' ? r.fulfill({ json: [], headers: { 'x-search': 'resting' } }) : mode === 'down' ? r.abort() : r.continue()));
-  await page.goto('/');
+  await page.goto('/classic');
   await openAdd(page);
   await expect(page.locator('#q')).toHaveValue('');
   await expect(page.locator('#q')).not.toHaveAttribute('placeholder', /./);
@@ -805,7 +805,7 @@ test('search resting: an empty list and a quiet note, the globe still works', as
 test('globe: bone white land, black borders, deep pixel water that shimmers', async ({ page }) => {
   const errors = watch(page);
   await page.route(/\/api\/pins$/, (r) => r.fulfill({ json: [] }));
-  await page.goto('/');
+  await page.goto('/classic');
   await openAdd(page);
   await page.waitForTimeout(800);
   const sample = () => page.locator('#globe').evaluate((c) => {
@@ -847,7 +847,7 @@ test('globe: bone white land, black borders, deep pixel water that shimmers', as
 test('slow network: everything still arrives', async ({ page }) => {
   const errors = watch(page);
   await page.route(/\/(api|data|vendor)\//, async (r) => { await new Promise((ok) => setTimeout(ok, 1200)); await r.continue(); });
-  await page.goto('/');
+  await page.goto('/classic');
   await openAdd(page);
   await page.locator('#q').fill('mar');
   await expect(page.locator('#results li').first()).toContainText('Marfa', { timeout: 30_000 });
@@ -859,7 +859,7 @@ test('slow network: everything still arrives', async ({ page }) => {
 
 test('offline: says so kindly, then works again', async ({ page, context }) => {
   const errors = watch(page, { allowNet: true });
-  await page.goto('/');
+  await page.goto('/classic');
   await context.setOffline(true);
   await page.click('#place');
   await expect(page.locator('#hint')).toContainText('didn’t load', { timeout: 30_000 });

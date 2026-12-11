@@ -1,6 +1,6 @@
 # be free
 
-the site for **befreeall.com**. one black screen, a red heart, "be free", and a place in lime green that softly changes every 9s: it always starts at austin, then shows every place people have added. five lines type on, 3s each: "be kind be true", "be silly be you", "follow your passion", "listen to your heart", "spread love and make art <3". then "be free" types on, the heart fades in (it stays still; hover or tap and it beats once, then opens instagram), then the place appears (no flag in that row). tap any line to pick your language; hover or press a word and gold runs through it, and the "<3" is always gold. all one screen, every line the same size (11pt on a small phone, larger on bigger screens). tap the place to spin the globe and add yours.
+the site for **befreeall.com**: one live voice room for the whole world. black, the heart, and the heart is the mic. press it and everyone on the site hears you, live; press again to stop. nothing is recorded. (the earlier one-screen site with places, languages and the globe is kept at `/classic`.) one black screen, a red heart, "be free", and a place in lime green that softly changes every 9s: it always starts at austin, then shows every place people have added. five lines type on, 3s each: "be kind be true", "be silly be you", "follow your passion", "listen to your heart", "spread love and make art <3". then "be free" types on, the heart fades in (it stays still; hover or tap and it beats once, then opens instagram), then the place appears (no flag in that row). tap any line to pick your language; hover or press a word and gold runs through it, and the "<3" is always gold. all one screen, every line the same size (11pt on a small phone, larger on bigger screens). tap the place to spin the globe and add yours.
 
 ## run it on your computer
 
@@ -32,16 +32,18 @@ everything runs on Cloudflare's free plan: the page, the place list (a D1 databa
    - `openssl rand -hex 32 | npx wrangler secret put SALT` (scrambles IPs and device codes; nobody needs to know it).
    - `openssl rand -hex 32 | tee /dev/tty | npx wrangler secret put ADMIN_KEY` and save the key it shows in your password manager. it opens `/admin`.
    adding people and voices stays switched off until `SALT` and `TURNSTILE_SECRET` are set.
-7. **publish**: `npm run deploy`. befreeall.com and www are custom domains in `wrangler.jsonc`, so deploy connects them; Cloudflare makes the DNS records for you.
+7. **the live room** (Cloudflare Realtime): dashboard → Realtime → SFU → create an app. put its **App ID** in `wrangler.jsonc` (`CALLS_APP_ID`) and run `npx wrangler secret put CALLS_APP_TOKEN` with its **token**. audio: the first 1,000 GB a month are free, then $0.05/GB (a voice is roughly 20 MB an hour per listener).
+8. **publish**: `npm run deploy`. befreeall.com and www are custom domains in `wrangler.jsonc`, so deploy connects them; Cloudflare makes the DNS records for you.
 
 after that, every change is just `npm run deploy` again. (or in the dashboard: `befreeall` → Settings → Builds → connect this GitHub repo, and it deploys on every push.)
 
-## voices
+## voices: the stage
 
-- "add your Language!" and "add YOUR Voice" sit at the bottom. pick your language (English, Mandarin Chinese, Hindi, Spanish, Arabic first, then every other), your country, then tap the microphone and say or sing anything, up to 9 seconds. listen back, paint the heart, "add my voice".
-- when a place in your country comes up, its voices play: everyone in the same country and language starts at the same moment, so they sing together, every 9 seconds. sound is on when you arrive (browsers wait for your first tap); ♪ turns it off.
-- speech to text (Cloudflare Workers AI, whisper) writes out what you said and shows it under the microphone. if it hears "be kind be true be silly be you", only that part of the clip is kept. /admin shows each voice's words.
-- clips are plain WAV (made in the browser), checked on the server (length, format, not silence), kept in R2. one voice per device, three per internet address. they play right away; `/admin` lets you listen and delete. to hold new voices until you approve them, set `VOICES_HOLD` to `1` in the Worker's variables.
+- one mic at the bottom, no words. press it and you have 9 seconds to say anything, in any language. tap it again to mute; the 9 seconds keep going. then it's on the site, no undo button.
+- the language is heard and the words are written out in their own script (Cloudflare Workers AI, whisper). the country comes from the connection.
+- it plays once, live, for everyone on the site right then, with its words softly under the row, and never again. several at once play together. if nobody speaks, the site is silent.
+- the welcome: in `/admin`, "make it the welcome" on any voice (Mahil's). it opens the site on the first tap; a tiny mic beside ♪ turns just the welcome off.
+- `/admin` keeps every clip with its words, to take down anything illegal or harmful. unkind words wait there instead of playing. limits: one voice per device every 10 minutes, ten per internet address a day.
 
 ## how adding a place works
 

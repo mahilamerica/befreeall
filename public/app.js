@@ -289,7 +289,6 @@ paint(shown);
 // voices: when a place in your country comes up, the voices people added there play (voices.js)
 const voices = createVoices({
   sound: music, every: cfg.flipEvery, deviceToken: () => deviceToken(), humanToken: (...a) => humanToken(...a),
-  place: () => info.get(shown), hasCountry: (cc) => cc === 'us' || places.some((p) => String(p.cc || '').toLowerCase() === cc),
 });
 setTimeout(() => { if (shown === lower(cfg.start)) voices.at(info.get(shown), langOf(info.get(shown), HAVE)); }, reduce ? 0 : INTRO);
 
@@ -634,6 +633,7 @@ $('#prove-back').addEventListener('click', () => { leaveProve(); globe?.start();
 // ---- add me (with an invisible Cloudflare Turnstile check), then a dart lands on your place ----
 let tsLoad = null;
 function loadTurnstile() {
+  if (window.turnstile) return Promise.resolve(); // already here
   return (tsLoad ??= new Promise((ok, fail) => {
     const s = Object.assign(document.createElement('script'), { src: 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit', async: true });
     s.onload = ok;

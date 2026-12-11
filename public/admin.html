@@ -32,13 +32,15 @@
   <p id="msg" role="status"></p>
   <ul id="list" aria-label="people, newest first"></ul>
   <button id="more" type="button" hidden>load more</button>
+  <h2 id="rh" hidden>live now</h2>
+  <ul id="room" aria-label="people speaking now"></ul>
   <h2 id="vh" hidden>voices</h2>
   <ul id="voices" aria-label="voices, newest first"></ul>
 </main>
 <script type="module">
   const $ = (s) => document.querySelector(s);
   let key = sessionStorage.getItem('befree.admin') || '', oldest = 0;
-  const call = (path, init = {}) => fetch(path, { ...init, headers: { authorization: `Bearer ${key}` }, cache: 'no-store' });
+  const call = (path, init = {}) => fetch(path, { ...init, headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' }, cache: 'no-store' });
   const say = (t) => ($('#msg').textContent = t);
 
   async function load(more = false) {
@@ -68,12 +70,29 @@
       oldest = p.id;
     }
     $('#more').hidden = rows.length < 100;
-    if (!more) loadVoices();
+    if (!more) { loadVoices(); loadRoom(); }
     say(!more && !rows.length ? 'nobody yet' : '');
   }
   // voices: listen, delete (and approve, if VOICES_HOLD is on)
   const region = new Intl.DisplayNames(['en'], { type: 'region' }), language = new Intl.DisplayNames(['en'], { type: 'language' });
   let audio = null;
+  // the live room: who's speaking now. kick = off the mic now, and that internet address waits a day
+  async function loadRoom() {
+    const r = await call('/api/admin/room');
+    if (!r.ok) return;
+    const rows = await r.json();
+    $('#rh').hidden = false;
+    $('#room').replaceChildren(...(rows.length ? rows : [null]).map((p) => {
+      const li = document.createElement('li');
+      if (!p) { li.textContent = 'nobody is speaking'; return li; }
+      li.append(`speaking ${Math.round((Date.now() - p.since) / 60000)} min · from ${p.from}`);
+      const k = Object.assign(document.createElement('button'), { type: 'button', className: 'del', textContent: 'kick' });
+      k.onclick = async () => { if (!confirm('take them off the mic for a day?')) return; const d = await call('/api/admin/room/kick', { method: 'POST', body: JSON.stringify({ id: p.id }) }); say(d.ok ? 'kicked' : 'couldn’t'); loadRoom(); };
+      li.append(k);
+      return li;
+    }));
+  }
+  setInterval(() => { if (!$('#rh').hidden) loadRoom(); }, 5000);
   async function loadVoices() {
     const r = await call('/api/admin/voices');
     if (!r.ok) return;
@@ -105,6 +124,9 @@
       };
       const box = document.createElement('span');
       box.append(play, ' ', del);
+      const star = btn(v.featured ? 'welcome ♥ (unset)' : 'make it the welcome');
+      star.onclick = async () => { const f = await call(`/api/admin/voices/${v.id}/feature`, { method: 'POST' }); if (f.ok) { say((await f.json()).featured ? 'that’s the welcome voice now' : 'no welcome voice'); loadVoices(); } };
+      box.append(' ', star);
       if (v.status !== 'ok') {
         const ok = btn('approve');
         ok.onclick = async () => { if ((await call(`/api/admin/voices/${v.id}/approve`, { method: 'POST' })).ok) { ok.remove(); say('approved'); } };

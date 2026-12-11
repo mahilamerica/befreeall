@@ -1,5 +1,5 @@
-// "add your Language!" · "add YOUR Voice": the steps, recording (Chromium's fake microphone), and voices playing
-// together when their country's place shows. Local preview only.
+// The mic: 9 seconds, any language, no instructions; then it's on the site. Voices play together when their country
+// shows, their words softly under the row. Local preview only.
 import { test, expect } from '@playwright/test';
 import { freeVoiceIp } from './setup.mjs';
 
@@ -10,8 +10,10 @@ function watch(page) {
   page.on('console', (m) => { if (m.type() === 'error' && !/challenges\.cloudflare\.com/.test(m.location()?.url || '')) errors.push('console: ' + m.text()); });
   return errors;
 }
-// a WAV made in the page: 2s of a soft tone
-const upload = (page, { cc, lang }) => page.evaluate(async ({ cc, lang }) => {
+// the person check, stood in for (the real one loads from Cloudflare)
+const fakeTurnstile = () => { window.turnstile = { render: (el, o) => { setTimeout(() => o.callback('x'), 10); return 1; }, remove() {} }; };
+// a WAV made in the page: 2s of a soft tone, posted the way the mic does
+const upload = (page) => page.evaluate(async () => {
   const s = (await (await fetch('/api/session')).json()).session;
   await new Promise((r) => setTimeout(r, 5200)); // a session is good from 5s on
   const RATE = 22050, n = RATE * 2, buf = new ArrayBuffer(44 + n * 2), d = new DataView(buf);
@@ -20,114 +22,101 @@ const upload = (page, { cc, lang }) => page.evaluate(async ({ cc, lang }) => {
   d.setUint32(24, RATE, true); d.setUint32(28, RATE * 2, true); d.setUint16(32, 2, true); d.setUint16(34, 16, true); str(36, 'data'); d.setUint32(40, n * 2, true);
   for (let i = 0; i < n; i++) d.setInt16(44 + i * 2, Math.sin((i * 2 * Math.PI * 220) / RATE) * 8000, true);
   const fd = new FormData();
-  fd.append('meta', JSON.stringify({ cc, lang, device: crypto.randomUUID(), session: s, token: 'x', proof: { mode: 'paint', strokes: 4, points: 300, coverage: 0.75, ms: 4000, tCv: 0.4, vCv: 0.6 } }));
+  fd.append('meta', JSON.stringify({ device: crypto.randomUUID(), session: s, token: 'x' }));
   fd.append('audio', new Blob([buf], { type: 'audio/wav' }), 'v.wav');
   const r = await fetch('/api/voices', { method: 'POST', body: fd });
   return { status: r.status, body: await r.json() };
-}, { cc, lang });
+});
 
-test('voice: the two buttons, then language (top five first), country, and the microphone step', async ({ page }) => {
+test('mic: just the icon, no words, a 44px target that never covers ♪', async ({ page }) => {
   const errors = watch(page);
-  await page.goto('/');
-  for (const sel of ['#add-lang', '#add-voice']) {
-    const b = await page.locator(sel).boundingBox();
-    expect(b.height).toBeGreaterThanOrEqual(44);
-    expect(b.x).toBeGreaterThanOrEqual(0); expect(b.x + b.width).toBeLessThanOrEqual(page.viewportSize().width);
-  }
-  const sound = await page.locator('#sound').boundingBox(), lang = await page.locator('#add-lang').boundingBox();
-  expect(lang.x >= sound.x + sound.width || lang.y + lang.height <= sound.y, '♪ and the buttons never overlap').toBe(true);
-  await tap(page, '#add-lang');
-  await expect(page.locator('#voice')).toHaveAttribute('open', '');
-  await expect(page.locator('#voice-title')).toHaveText('add your Language!');
-  const top = await page.locator('#vl-list li').evaluateAll((li) => li.slice(0, 5).map((x) => x.textContent));
-  ['English', 'Mandarin Chinese', 'Hindi', 'Spanish', 'Arabic'].forEach((n, i) => expect(top[i]).toContain(n));
-  await page.locator('#vl').fill('fren');
-  await expect(page.locator('#vl-list li').first()).toContainText('French');
-  await page.locator('#vl').press('Enter');
-  await expect(page.locator('#voice-title')).toHaveText('add YOUR Voice');
-  await page.locator('#vc').fill('fran');
-  await expect(page.locator('#vc-list li').first()).toContainText('France');
-  await page.locator('#vc-list li').first().click();
-  await expect(page.locator('#v-chosen')).toContainText('France');
-  await expect(page.locator('#v-mic')).toBeVisible();
-  expect((await page.locator('#v-mic').boundingBox()).width).toBeGreaterThanOrEqual(44);
-  await expect(page.locator('#v-next')).toBeDisabled();
-  await page.keyboard.press('Escape');
-  // the mic button goes straight back to recording, the choices kept
-  await tap(page, '#add-voice');
-  await expect(page.locator('#v-chosen')).toContainText('France');
+  await page.goto('/classic');
+  const mic = page.locator('#mic');
+  await expect(mic).toBeVisible();
+  expect((await mic.innerText()).trim()).toBe('');
+  const b = await mic.boundingBox(), s = await page.locator('#sound').boundingBox();
+  expect(b.width).toBeGreaterThanOrEqual(44); expect(b.height).toBeGreaterThanOrEqual(44);
+  expect(b.x >= s.x + s.width).toBe(true);
+  await expect(page.locator('#voice')).toHaveCount(0); // no steps, no picking
   expect(errors).toEqual([]);
 });
 
-test('voice: record with the microphone (fake), listen, then paint the heart', async ({ playwright, browserName }, info) => {
+test('mic: press, 9 seconds always (tapping mutes, the clock keeps going), then it’s on the site', async ({ playwright, browserName }, info) => {
   test.skip(browserName !== 'chromium' || !info.project.name.endsWith('390'), 'needs Chromium’s fake microphone; once is enough');
+  test.setTimeout(60_000);
+  freeVoiceIp();
   const browser = await playwright.chromium.launch({ executablePath: process.env.PW_CHROMIUM || undefined, args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, baseURL: 'http://localhost:8787', permissions: ['microphone'] });
   const page = await ctx.newPage();
+  await page.addInitScript(fakeTurnstile);
   const errors = watch(page);
-  await page.goto('/');
-  await page.click('#add-voice');
-  await page.locator('#vl').fill('english'); await page.locator('#vl').press('Enter');
-  await page.locator('#vc').fill('united states'); await page.locator('#vc').press('Enter');
-  await page.click('#v-mic');
-  await expect(page.locator('#v-mic')).toHaveAttribute('aria-pressed', 'true');
-  await page.waitForTimeout(2500);
-  await page.click('#v-mic');
-  await expect(page.locator('#v-mic')).toHaveAttribute('aria-pressed', 'false');
-  await expect(page.locator('#v-next')).toBeEnabled();
-  await expect(page.locator('#v-play')).toBeVisible();
-  // speech to text (the offline preview pretends to hear the first two lines): only that part is kept
-  await expect(page.locator('#v-heard')).toContainText('we kept just that');
-  const found = await page.evaluate(async () => {
-    const { findSlogan } = await import('/voices.js');
-    const w = (t) => t.split(' ').map((word, i) => ({ word, start: i, end: i + 0.5 }));
-    return [findSlogan(w('hi everyone Be kind, be true. Be silly, be you! bye')), findSlogan(w('hello from austin'))];
-  });
-  expect(found[0]).toMatchObject({ start: 2, end: 9.5 });
-  expect(found[1]).toBe(null);
-  await page.click('#v-next');
-  await expect(page.locator('#v-paint')).toBeVisible();
-  await expect(page.locator('#v-send')).toBeDisabled();
-  await page.waitForTimeout(800);   // the heart loads
-  await page.locator('#v-paint').focus();
-  for (const k of ['ArrowRight', 'ArrowDown', 'ArrowLeft']) { await page.keyboard.press(k); await page.waitForTimeout(250); }
-  await page.keyboard.press('f');   // fills the heart
-  await expect(page.locator('#v-send')).toBeEnabled();
+  await page.goto('/classic');
+  const posted = page.waitForRequest((r) => r.url().endsWith('/api/voices') && r.method() === 'POST', { timeout: 20_000 });
+  const t0 = Date.now();
+  await page.click('#mic');
+  await expect(page.locator('#mic')).toHaveAttribute('aria-pressed', 'true');
+  await page.waitForTimeout(2000);
+  await page.click('#mic');                                   // mute
+  await expect(page.locator('#mic')).toHaveClass(/muted/);
+  await expect(page.locator('#mic')).toHaveAttribute('aria-pressed', 'true'); // still recording
+  await expect(page.locator('#mic')).toHaveAttribute('aria-pressed', 'false', { timeout: 12_000 });
+  expect(Date.now() - t0).toBeGreaterThanOrEqual(8500);       // the full 9 seconds
+  const req = await posted;
+  const res = await req.response();
+  expect(res.status()).toBe(200);
+  const v = await res.json();
+  expect(v).toMatchObject({ cc: 'us', lang: 'en', text: 'hello world', status: 'ok' }); // heard, no picking
+  await expect(page.locator('#mic')).toHaveClass(/sent/);
   expect(errors).toEqual([]);
   await browser.close();
 });
 
-test('voices: the server checks every clip, and voices in one country and language play together', async ({ page }, info) => {
+test('stage: a new voice plays once, live, for everyone here (several together, with their words), then never again; the welcome first', async ({ page }, info) => {
   test.skip(!info.project.name.endsWith('390'), 'once per browser is enough');
+  test.setTimeout(90_000);
   const errors = watch(page);
   await page.addInitScript(() => {
     window.started = [];
     const start = AudioBufferSourceNode.prototype.start;
     AudioBufferSourceNode.prototype.start = function (when, ...a) { window.started.push(when); return start.call(this, when, ...a); };
   });
-  await page.emulateMedia({ reducedMotion: 'reduce' }); // austin straight away
-  await page.goto('/');
+  await page.goto('/classic');
   freeVoiceIp();
   const bad = await page.evaluate(async () => {
     const fd = new FormData();
-    fd.append('meta', JSON.stringify({ cc: 'zz', lang: 'en' }));
+    fd.append('meta', JSON.stringify({ device: crypto.randomUUID() }));
     fd.append('audio', new Blob(['not a wav']), 'v.wav');
     return (await fetch('/api/voices', { method: 'POST', body: fd })).status;
   });
   expect(bad).toBe(400);
   errors.length = 0; // (that refusal logs a 400 on purpose)
-  const [a, b] = await Promise.all([upload(page, { cc: 'us', lang: 'en' }), upload(page, { cc: 'us', lang: 'en' })]);
-  expect([a.status, b.status]).toEqual([200, 200]);
-  expect(a.body.status).toBe('ok');
+  // the welcome (set in /admin) opens the site, alone
+  const w = await upload(page);
+  expect(w.status).toBe(200);
+  const f = await page.evaluate((id) => fetch(`/api/admin/voices/${id}/feature`, { method: 'POST', headers: { authorization: 'Bearer local-admin' } }).then((r) => r.json()), w.body.id);
+  expect(f.featured).toBe(true);
   await page.reload();
+  await expect(page.locator('#welcome')).toBeVisible();
   await page.mouse.click(5, 5); // the first tap: sound (on by default) starts
-  await expect.poll(() => page.evaluate(() => window.started.length), { timeout: 15_000 }).toBeGreaterThanOrEqual(2);
-  const when = await page.evaluate(() => window.started);
-  expect(when.filter((t) => t === when[0]).length, 'all at the same moment').toBeGreaterThanOrEqual(2);
-  // ♪ off: they stop, and nothing new starts
-  await tap(page, '#sound');
+  await expect.poll(() => page.evaluate(() => window.started.length), { timeout: 5_000 }).toBe(1);
+  await expect(page.locator('#said')).toContainText('hello world');
+  await page.waitForTimeout(2500); // (the welcome is 2s)
+  // two people speak: everyone here hears them, together, live
+  const [a, b] = await Promise.all([upload(page), upload(page)]);
+  expect([a.status, b.status]).toEqual([200, 200]);
+  await expect.poll(() => page.evaluate(() => window.started.length), { timeout: 10_000 }).toBeGreaterThanOrEqual(3);
+  const when = (await page.evaluate(() => window.started)).slice(1);
+  expect(when.filter((t) => t === when[0]).length, 'at the same moment').toBeGreaterThanOrEqual(2);
+  // never again: wait, then come back: only the welcome plays
+  await page.waitForTimeout(9000);
   const n = await page.evaluate(() => window.started.length);
-  await page.waitForTimeout(1500);
-  expect(await page.evaluate(() => window.started.length)).toBe(n);
+  expect(n).toBe(3);
+  await page.reload();
+  await page.mouse.click(5, 5);
+  await page.waitForTimeout(6000);
+  expect(await page.evaluate(() => window.started.length)).toBe(1); // the welcome, nothing else
+  // the welcome's own toggle
+  await tap(page, '#welcome');
+  await expect(page.locator('#welcome')).toHaveAttribute('aria-pressed', 'false');
   expect(errors).toEqual([]);
 });

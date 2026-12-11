@@ -2,7 +2,7 @@
 // Place names never come from user text: every add is looked up in OpenStreetMap by id,
 // and only real named places (cities, towns, islands, countries, continents...) are accepted.
 
-import { cleanName } from './names.js';
+import { cleanName, rudeText } from './names.js';
 
 const UA = 'befree-site/1.0 (+https://befreeall.com)';
 const PHOTON = 'https://photon.komoot.io';
@@ -56,9 +56,10 @@ export default {
       if (url.pathname === '/api/session' && req.method === 'GET') return await newSession(env);
       const people = url.pathname.match(/^\/api\/places\/([^/]{1,40})\/people$/);
       if (people && req.method === 'GET') return await listPeople(decodeURIComponent(people[1]), env);
+      if (url.pathname.startsWith('/api/room/')) return await room(req, url, env);
       if (url.pathname === '/api/voices' && req.method === 'GET') return await listVoices(env);
+      if (url.pathname === '/api/voices/live' && req.method === 'GET') return await liveVoices(url, env);
       if (url.pathname === '/api/voices' && req.method === 'POST') return await addVoice(req, env);
-      if (url.pathname === '/api/voices/hear' && req.method === 'POST') return await hear(req, env);
       const clip = url.pathname.match(/^\/api\/voices\/(\d{1,12})$/);
       if (clip && req.method === 'GET') return await voiceAudio(+clip[1], env, false);
       if (url.pathname.startsWith('/api/admin/')) return await admin(req, url, env);
@@ -369,12 +370,28 @@ async function admin(req, url, env) {
     ]);
     return json({ ok: true }, 200, nostore);
   }
+  if (url.pathname === '/api/admin/room' && req.method === 'GET') return roomDo(env).fetch('https://room/list');
+  if (url.pathname === '/api/admin/room/kick' && req.method === 'POST') {
+    const { id } = await req.json().catch(() => ({}));
+    const r = await (await roomDo(env).fetch('https://room/kick', { method: 'POST', body: JSON.stringify({ id }) })).json();
+    if (r.sessionId && r.mid) await calls(env, `/sessions/${r.sessionId}/tracks/close`, 'PUT', { tracks: [{ mid: r.mid }], force: true }).catch(() => {});
+    return json({ ok: !!r.ok }, 200, nostore);
+  }
   if (url.pathname === '/api/admin/voices' && req.method === 'GET') {
     const before = Number(url.searchParams.get('before')) || Number.MAX_SAFE_INTEGER;
-    const { results } = await env.DB.prepare('SELECT id, cc, lang, ms, status, created_at, text FROM voices WHERE id < ? ORDER BY id DESC LIMIT 100').bind(before).all();
+    const { results } = await env.DB.prepare('SELECT id, cc, lang, ms, status, created_at, text, featured FROM voices WHERE id < ? ORDER BY id DESC LIMIT 100').bind(before).all();
     return json(results, 200, nostore);
   }
-  const v = url.pathname.match(/^\/api\/admin\/voices\/(\d{1,12})(\/audio|\/approve)?$/);
+  const v = url.pathname.match(/^\/api\/admin\/voices\/(\d{1,12})(\/audio|\/approve|\/feature)?$/);
+  if (v && v[2] === '/feature' && req.method === 'POST') { // the welcome voice: only one at a time (again to unset)
+    const row = await env.DB.prepare('SELECT featured FROM voices WHERE id = ?').bind(+v[1]).first();
+    if (!row) return json({ error: 'already gone' }, 404, nostore);
+    await env.DB.batch([
+      env.DB.prepare('UPDATE voices SET featured = 0'),
+      ...(row.featured ? [] : [env.DB.prepare("UPDATE voices SET featured = 1, status = 'ok' WHERE id = ?").bind(+v[1])]),
+    ]);
+    return json({ featured: !row.featured }, 200, nostore);
+  }
   if (v && v[2] === '/audio' && req.method === 'GET') return voiceAudio(+v[1], env, true);
   if (v && v[2] === '/approve' && req.method === 'POST') {
     await env.DB.prepare("UPDATE voices SET status = 'ok' WHERE id = ?").bind(+v[1]).run();
@@ -419,40 +436,41 @@ export function wavInfo(buf) {
   return { ms, rate: fmt.rate };
 }
 
-// speech to text, inside Cloudflare (Workers AI whisper; nothing is kept by it). words come with their times
-async function transcribe(env, buf, ms) {
-  if (env.MOCK) { // offline preview: pretend it heard the first two lines, spread over the clip
-    const w = 'be kind be true be silly be you'.split(' '), step = ms / 1000 / (w.length + 2);
-    return { text: w.join(' '), words: w.map((word, i) => ({ word, start: (i + 1) * step, end: (i + 1.8) * step })) };
-  }
+// speech to text, inside Cloudflare (Workers AI whisper large v3 turbo: every language, written in its own script,
+// and it says which language it heard). nothing is kept by it
+async function transcribe(env, buf) {
+  if (env.MOCK) return { text: 'hello world', lang: 'en' }; // offline preview
   if (!env.AI) return null;
   try {
-    const r = await env.AI.run('@cf/openai/whisper', { audio: [...new Uint8Array(buf)] });
-    const words = (r.words || []).filter((x) => typeof x.word === 'string' && Number.isFinite(x.start) && Number.isFinite(x.end))
-      .slice(0, 200).map((x) => ({ word: x.word.slice(0, 40), start: x.start, end: x.end }));
-    return { text: String(r.text || '').trim().slice(0, 400), words };
+    let bin = '';
+    const u = new Uint8Array(buf);
+    for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode(...u.subarray(i, i + 0x8000));
+    const r = await env.AI.run('@cf/openai/whisper-large-v3-turbo', { audio: btoa(bin), task: 'transcribe' });
+    const lang = String(r?.transcription_info?.language || '').toLowerCase();
+    return { text: String(r?.text || '').trim().slice(0, 400), lang: /^[a-z]{2,3}$/.test(lang) ? lang : 'und' };
   } catch (e) { console.error('whisper', e); return null; }
 }
-// "we heard: …" while recording: a fresh add-voice session (any age), a real clip, five tries per session
-async function hear(req, env) {
-  const salt = env.SALT || (env.MOCK ? 'local-dev-salt' : null);
-  if (!salt) return json({ text: null });
-  if (Number(req.headers.get('content-length') || 0) > MAX_WAV + 20_000) return json({ error: 'that recording is too long' }, 413);
-  const session = await checkSession(req.headers.get('x-session'), salt, 0);
-  if (session.error) return json({ error: session.error }, 403);
-  const buf = await req.arrayBuffer();
-  if (buf.byteLength > MAX_WAV) return json({ error: 'that recording is too long' }, 413);
-  const wav = wavInfo(buf);
-  if (!wav) return json({ error: 'we couldn’t hear that. record again', again: 'record' }, 400);
-  let ok = false;
-  for (let i = 0; i < 5 && !ok; i++) ok = await spend(env, [`h:${session.nonce}:${i}`]);
-  if (!ok) return json({ error: 'that’s a lot of tries. close this and start again' }, 429);
-  return json((await transcribe(env, buf, wav.ms)) || { text: null }, 200, { 'cache-control': 'no-store' });
-}
 
+// the welcome only: every other voice is live, once (below)
 async function listVoices(env) {
-  const { results } = await env.DB.prepare("SELECT id, cc, lang FROM voices WHERE status = 'ok' ORDER BY id DESC LIMIT 2000").all();
+  const { results } = await env.DB.prepare("SELECT id, cc, lang, text, featured AS f FROM voices WHERE status = 'ok' AND featured = 1 LIMIT 1").all();
   return json(results, 200, { 'cache-control': 'public, max-age=20' });
+}
+// the stage: voices from the last 20 seconds that this page hasn't had yet. each plays once, live, then never again.
+// without ?after it just says where "now" is, so a new visitor starts from here
+const LIVE_MS = 20_000;
+async function liveVoices(url, env) {
+  const after = Number(url.searchParams.get('after'));
+  const nostore = { 'cache-control': 'no-store' };
+  if (!Number.isInteger(after) || after < 0) {
+    const { last } = await env.DB.prepare('SELECT COALESCE(MAX(id), 0) AS last FROM voices').first();
+    return json({ last, voices: [] }, 200, nostore);
+  }
+  const { results } = await env.DB.prepare(
+    "SELECT id, cc, lang, text FROM voices WHERE id > ? AND status = 'ok' AND featured = 0 AND created_at > ? ORDER BY id LIMIT 12"
+  ).bind(after, Date.now() - LIVE_MS).all();
+  const { last } = await env.DB.prepare('SELECT COALESCE(MAX(id), 0) AS last FROM voices').first();
+  return json({ last: Math.max(after, last), voices: results }, 200, nostore);
 }
 async function voiceAudio(id, env, adminView) {
   const row = await env.DB.prepare('SELECT key, status FROM voices WHERE id = ?').bind(id).first();
@@ -461,49 +479,45 @@ async function voiceAudio(id, env, adminView) {
   if (!obj) return json({ error: 'not found' }, 404);
   return new Response(obj.body, { headers: { 'content-type': 'audio/wav', 'cache-control': adminView ? 'no-store' : 'public, max-age=86400', 'x-content-type-options': 'nosniff' } });
 }
+// press the mic: 9 seconds, then it's on the site. no picking: the language is heard, the country is the connection's
+const VOICE_GAP = 10 * 60 * 1000, VOICES_PER_IP_DAY = 10;
 async function addVoice(req, env) {
   const salt = env.SALT || (env.MOCK ? 'local-dev-salt' : null);
-  if (!env.VOICES || !salt || !(env.TURNSTILE_SECRET || env.MOCK)) return json({ error: 'voices open very soon. come back in a bit' }, 503);
-  if (Number(req.headers.get('content-length') || 0) > MAX_WAV + 20_000) return json({ error: 'that recording is too long' }, 413);
+  if (!env.VOICES || !salt || !(env.TURNSTILE_SECRET || env.MOCK)) return json({ error: 'voices open very soon' }, 503);
+  if (Number(req.headers.get('content-length') || 0) > MAX_WAV + 20_000) return json({ error: 'too long' }, 413);
   const form = await req.formData().catch(() => null);
   const audio = form?.get('audio');
   let meta = {};
   try { meta = JSON.parse(String(form?.get('meta') || '{}')); } catch { /* checked below */ }
-  const cc = String(meta.cc || ''), lang = String(meta.lang || ''), device = String(meta.device || '');
-  if (!okCountry(cc)) return json({ error: 'pick your country', again: 'country' }, 400);
-  if (!okLang(lang)) return json({ error: 'pick your language', again: 'lang' }, 400);
-  if (!/^[0-9a-f-]{36}$/.test(device)) return json({ error: 'something went wrong, try again' }, 400);
-  if (!audio || typeof audio.arrayBuffer !== 'function' || audio.size > MAX_WAV) return json({ error: 'record again, up to 9 seconds', again: 'record' }, 400);
+  const device = String(meta.device || '');
+  if (!/^[0-9a-f-]{36}$/.test(device)) return json({ error: 'something went wrong' }, 400);
+  if (!audio || typeof audio.arrayBuffer !== 'function' || audio.size > MAX_WAV) return json({ error: 'too long' }, 400);
   const buf = await audio.arrayBuffer();
   const wav = wavInfo(buf);
-  if (!wav) return json({ error: 'we couldn’t hear that. record again, up to 9 seconds', again: 'record' }, 400);
+  if (!wav) return json({ error: 'silence' }, 400);
 
   const session = await checkSession(meta.session, salt);
-  if (session.error) return json({ error: session.error, again: 'session' }, 403);
-  if (!painted(meta.proof, session.age)) return json({ error: 'that didn’t look like a person. paint the heart again', again: 'prove' }, 403);
+  if (session.error) return json({ error: session.error }, 403);
   const rawIp = req.headers.get('cf-connecting-ip');
   const dev = await hmac(salt, 'voice:' + device);
   const ip = await hmac(salt, 'ip:' + (rawIp || 'local'));
-  if (await env.DB.prepare('SELECT id FROM voices WHERE device = ?').bind(dev).first()) return json({ error: 'your voice is already on be free ♥' }, 409);
-  const { n } = await env.DB.prepare('SELECT COUNT(*) AS n FROM voices WHERE ip = ?').bind(ip).first();
-  if (n >= MAX_VOICES_PER_IP) return json({ error: 'this connection has already added three voices. that’s the limit' }, 429);
-  if (!(await isHuman(meta.token, rawIp, env, session.nonce, 'voice'))) return json({ error: 'we couldn’t check you’re a person. try again', again: 'session' }, 403);
-  if (!(await spend(env, ['s:' + session.nonce, ...(env.MOCK ? [] : ['t:' + (await hmac(salt, 'turnstile:' + meta.token))])]))) {
-    return json({ error: 'that was already used. try again', again: 'session' }, 403);
-  }
-  const key = `v/${cc}/${lang}/${crypto.randomUUID()}.wav`;
+  const now = Date.now();
+  if (await env.DB.prepare('SELECT id FROM voices WHERE device = ? AND created_at > ?').bind(dev, now - VOICE_GAP).first()) return json({ error: 'one voice every ten minutes' }, 429);
+  const { n } = await env.DB.prepare('SELECT COUNT(*) AS n FROM voices WHERE ip = ? AND created_at > ?').bind(ip, now - 86400000).first();
+  if (n >= VOICES_PER_IP_DAY) return json({ error: 'that’s a lot of voices today. come back tomorrow' }, 429);
+  if (!(await isHuman(meta.token, rawIp, env, session.nonce, 'voice'))) return json({ error: 'we couldn’t check you’re a person' }, 403);
+  if (!(await spend(env, ['s:' + session.nonce, ...(env.MOCK ? [] : ['t:' + (await hmac(salt, 'turnstile:' + meta.token))])]))) return json({ error: 'already used' }, 403);
+
+  const heard = await transcribe(env, buf);
+  const lang = heard?.lang || 'und', text = heard?.text || null;
+  const where = String(req.cf?.country || (env.MOCK ? 'US' : '')).toLowerCase();
+  const cc = okCountry(where) ? where : 'zz';
+  const key = `v/${cc}/${crypto.randomUUID()}.wav`;
   await env.VOICES.put(key, buf, { httpMetadata: { contentType: 'audio/wav' } });
-  const status = env.VOICES_HOLD === '1' ? 'pending' : 'ok';
-  const said = (await transcribe(env, buf, wav.ms))?.text || null; // for /admin: what it says
-  try {
-    const row = await env.DB.prepare('INSERT INTO voices (cc, lang, key, ms, status, device, ip, created_at, text) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id')
-      .bind(cc, lang, key, wav.ms, status, dev, ip, Date.now(), said).first();
-    return json({ id: row.id, cc, lang, status });
-  } catch (e) {
-    await env.VOICES.delete(key);
-    if (String(e).includes('UNIQUE')) return json({ error: 'your voice is already on be free ♥' }, 409);
-    throw e;
-  }
+  const status = env.VOICES_HOLD === '1' || rudeText(text) ? 'pending' : 'ok'; // unkind words wait for /admin
+  const row = await env.DB.prepare('INSERT INTO voices (cc, lang, key, ms, status, device, ip, created_at, text) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id')
+    .bind(cc, lang, key, wav.ms, status, dev, ip, now, text).first();
+  return json({ id: row.id, cc, lang, text: status === 'ok' ? text : null, status });
 }
 
 // Authoritative check: the name, kind and border come from OpenStreetMap, not from the visitor.
@@ -599,4 +613,149 @@ function mockLookup(id) {
   const s = p.kind === 'country' || p.kind === 'island' ? 3 : 0.6;
   const ring = Array.from({ length: 13 }, (_, i) => [p.lon + s * Math.cos(i / 6 * Math.PI) * 1.4, p.lat + s * Math.sin(i / 6 * Math.PI)]);
   return { name: p.name, kind: p.kind, country: p.label, cc: p.cc, local: p.local, region: p.region, lat: p.lat, lon: p.lon, shape: JSON.stringify({ type: 'Polygon', coordinates: [ring] }) };
+}
+
+
+// ---------- the room: one live voice call for the whole world (befreeall.com) ----------
+// Audio travels over WebRTC through Cloudflare Realtime (SFU); this Worker only does the handshakes, with the app
+// token kept here. Who is speaking lives in one Durable Object (Room), which tells every open page over a WebSocket.
+const CALLS = 'https://rtc.live.cloudflare.com/v1/apps/';
+const roomReady = (env) => !!(env.CALLS_APP_ID && !env.CALLS_APP_ID.startsWith('REPLACE') && env.CALLS_APP_TOKEN);
+const roomDo = (env) => env.ROOM.get(env.ROOM.idFromName('world'));
+async function calls(env, path, method = 'POST', body) {
+  const r = await fetch(CALLS + env.CALLS_APP_ID + path, {
+    method, headers: { authorization: `Bearer ${env.CALLS_APP_TOKEN}`, 'content-type': 'application/json' },
+    body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(10000),
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.errorCode) throw new Error(`realtime: ${j.errorDescription || r.status}`);
+  return j;
+}
+const SID = /^[A-Za-z0-9_-]{8,128}$/;
+async function room(req, url, env) {
+  const nostore = { 'cache-control': 'no-store' };
+  if (url.pathname === '/api/room/ws') {
+    if (req.headers.get('upgrade') !== 'websocket') return json({ error: 'websocket only' }, 426);
+    return roomDo(env).fetch('https://room/ws', req);
+  }
+  if (req.method !== 'POST') return json({ error: 'not found' }, 404);
+  const body = await req.json().catch(() => ({}));
+  if (url.pathname === '/api/room/stop') {
+    await roomDo(env).fetch('https://room/remove', { method: 'POST', body: JSON.stringify({ id: String(body.id || ''), key: String(body.key || '') }) });
+    return json({ ok: true }, 200, nostore);
+  }
+  if (!roomReady(env)) return json({ ready: false }, 200, nostore); // not set up yet (or the offline preview): silent
+  if (url.pathname === '/api/room/listen') {
+    const r = await calls(env, '/sessions/new');
+    return json({ sessionId: r.sessionId }, 200, nostore);
+  }
+  if (url.pathname === '/api/room/pull') {
+    if (!SID.test(body.sessionId || '') || !Array.isArray(body.tracks) || body.tracks.length > 16) return json({ error: 'bad' }, 400);
+    const live = await (await roomDo(env).fetch('https://room/names')).json(); // only voices that are live right now
+    const tracks = body.tracks.filter((t) => live.includes(t.trackName) && SID.test(t.sessionId || '')).map((t) => ({ location: 'remote', sessionId: t.sessionId, trackName: t.trackName }));
+    if (!tracks.length) return json({ tracks: [] }, 200, nostore);
+    return json(await calls(env, `/sessions/${body.sessionId}/tracks/new`, 'POST', { tracks }), 200, nostore);
+  }
+  if (url.pathname === '/api/room/renegotiate') {
+    if (!SID.test(body.sessionId || '') || typeof body.sdp !== 'string' || body.sdp.length > 20000) return json({ error: 'bad' }, 400);
+    await calls(env, `/sessions/${body.sessionId}/renegotiate`, 'PUT', { sessionDescription: { type: 'answer', sdp: body.sdp } });
+    return json({ ok: true }, 200, nostore);
+  }
+  if (url.pathname === '/api/room/speak') {
+    const salt = env.SALT || (env.MOCK ? 'local-dev-salt' : null);
+    if (!salt || typeof body.sdp !== 'string' || body.sdp.length > 20000 || typeof body.mid !== 'string') return json({ error: 'bad' }, 400);
+    const session = await checkSession(body.session, salt);
+    if (session.error) return json({ error: session.error }, 403);
+    const rawIp = req.headers.get('cf-connecting-ip');
+    const ip = await hmac(salt, 'ip:' + (rawIp || 'local'));
+    const may = await (await roomDo(env).fetch('https://room/may', { method: 'POST', body: JSON.stringify({ ip }) })).json();
+    if (!may.ok) return json({ error: may.error }, 429, nostore);
+    if (!(await isHuman(body.token, rawIp, env, session.nonce, 'speak'))) return json({ error: 'we couldn’t check you’re a person' }, 403);
+    if (!(await spend(env, ['s:' + session.nonce, ...(env.MOCK ? [] : ['t:' + (await hmac(salt, 'turnstile:' + body.token))])]))) return json({ error: 'already used' }, 403);
+    const trackName = crypto.randomUUID();
+    const { sessionId } = await calls(env, '/sessions/new');
+    const r = await calls(env, `/sessions/${sessionId}/tracks/new`, 'POST', {
+      sessionDescription: { type: 'offer', sdp: body.sdp }, tracks: [{ location: 'local', mid: body.mid, trackName }],
+    });
+    const id = crypto.randomUUID(), key = crypto.randomUUID();
+    await roomDo(env).fetch('https://room/add', { method: 'POST', body: JSON.stringify({ id, key, ip, sessionId, trackName, mid: body.mid }) });
+    return json({ sdp: r.sessionDescription?.sdp, id, key, trackName }, 200, nostore);
+  }
+  return json({ error: 'not found' }, 404);
+}
+
+// One room for the world. Speakers: { id, key, ip, sessionId, trackName, mid, since, linked }. A speaker's page
+// links its WebSocket with { t: 'me', id, key }; when that socket closes (tab closed, phone asleep) they stop.
+// Kicked internet addresses wait a day. Pages only ever see sessionId + trackName (to listen), never ip or key.
+const MAX_SPEAKERS = 50, PER_IP = 2, BAN_MS = 86_400_000, LINK_MS = 30_000;
+export class Room {
+  constructor(state, env) { this.state = state; this.env = env; }
+  async speakers() { return (await this.state.storage.get('speakers')) || []; }
+  async save(list) { await this.state.storage.put('speakers', list); this.tell({ t: 'speakers', list: list.map(({ sessionId, trackName }) => ({ sessionId, trackName })) }); }
+  tell(m) { const s = JSON.stringify(m); for (const ws of this.state.getWebSockets()) { try { ws.send(s); } catch { /* gone */ } } }
+  async fetch(req) {
+    const url = new URL(req.url);
+    if (url.pathname === '/ws') {
+      const [client, server] = Object.values(new WebSocketPair());
+      this.state.acceptWebSocket(server);
+      server.send(JSON.stringify({ t: 'speakers', list: (await this.speakers()).map(({ sessionId, trackName }) => ({ sessionId, trackName })) }));
+      return new Response(null, { status: 101, webSocket: client });
+    }
+    if (url.pathname === '/names') return Response.json((await this.speakers()).map((x) => x.trackName));
+    if (url.pathname === '/list') return Response.json((await this.speakers()).map(({ id, ip, since, linked }) => ({ id, from: ip.slice(0, 6), since, linked })));
+    const body = await req.json().catch(() => ({}));
+    const list = await this.speakers();
+    if (url.pathname === '/may') {
+      const until = await this.state.storage.get('ban:' + body.ip);
+      if (until && until > Date.now()) return Response.json({ ok: false, error: 'not today' });
+      if (list.length >= MAX_SPEAKERS) return Response.json({ ok: false, error: 'the room is full of voices. listen a while' });
+      if (list.filter((x) => x.ip === body.ip).length >= PER_IP) return Response.json({ ok: false, error: 'already speaking' });
+      return Response.json({ ok: true });
+    }
+    if (url.pathname === '/add') {
+      list.push({ ...body, since: Date.now(), linked: false });
+      await this.save(list);
+      await this.state.storage.setAlarm(Date.now() + LINK_MS);
+      return Response.json({ ok: true });
+    }
+    if (url.pathname === '/remove') {
+      const next = list.filter((x) => !(x.id === body.id && x.key === body.key));
+      if (next.length !== list.length) await this.save(next);
+      return Response.json({ ok: true });
+    }
+    if (url.pathname === '/kick') {
+      const who = list.find((x) => x.id === body.id);
+      if (!who) return Response.json({ ok: false });
+      await this.state.storage.put('ban:' + who.ip, Date.now() + BAN_MS);
+      await this.save(list.filter((x) => x.ip !== who.ip));
+      this.tell({ t: 'kicked', id: who.id });
+      return Response.json({ ok: true, sessionId: who.sessionId, mid: who.mid });
+    }
+    return new Response('not found', { status: 404 });
+  }
+  async webSocketMessage(ws, msg) {
+    let m; try { m = JSON.parse(msg); } catch { return; }
+    if (m.t !== 'me') return;
+    const list = await this.speakers();
+    const who = list.find((x) => x.id === m.id && x.key === m.key);
+    if (!who) return;
+    who.linked = true;
+    ws.serializeAttachment({ id: who.id });
+    await this.state.storage.put('speakers', list);
+  }
+  async webSocketClose(ws) { await this.gone(ws); }
+  async webSocketError(ws) { await this.gone(ws); }
+  async gone(ws) {
+    const id = ws.deserializeAttachment()?.id;
+    if (!id) return;
+    const list = await this.speakers();
+    if (list.some((x) => x.id === id)) await this.save(list.filter((x) => x.id !== id));
+  }
+  async alarm() { // a speaker whose page never linked its socket (or lost it) is gone
+    const now = Date.now(), list = await this.speakers();
+    const alive = new Set(this.state.getWebSockets().map((ws) => ws.deserializeAttachment()?.id).filter(Boolean));
+    const next = list.filter((x) => alive.has(x.id) || (!x.linked && now - x.since < LINK_MS));
+    if (next.length !== list.length) await this.save(next);
+    if (next.length) await this.state.storage.setAlarm(now + LINK_MS);
+  }
 }

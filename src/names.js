@@ -50,3 +50,12 @@ export function cleanName(raw) {
   if (isRude(s)) return { error: 'let’s keep it kind. try another name' };
   return { name: s };
 }
+
+// Speech-to-text from a voice: word by word (no joining across words, so ordinary sentences don't trip it).
+// A hit doesn't block the voice; it waits for /admin instead of playing.
+export function rudeText(text) {
+  const t = String(text || '');
+  if (SYMBOLS.some((x) => t.includes(x))) return true;
+  const words = t.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/./gu, (c) => LOOKALIKE[c] ?? c).replace(/[^a-z ]/g, ' ').split(/\s+/).filter(Boolean);
+  return words.some((w) => WHOLE.has(w) || WHOLE.has(squash3(w)) || ANYWHERE.some((x) => x.length >= 4 && w.includes(x)));
+}
