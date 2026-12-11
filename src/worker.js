@@ -632,6 +632,10 @@ async function calls(env, path, method = 'POST', body) {
   return j;
 }
 const SID = /^[A-Za-z0-9_-]{8,128}$/;
+// a listen session is only steered by the page that made it: /listen hands back a signed capability for it, and
+// /pull and /renegotiate refuse a sessionId without it (speakers' sessionIds are public over the WebSocket)
+const listenCap = (env, sid) => hmac(env.SALT || env.CALLS_APP_TOKEN, 'listen:' + sid);
+const capOk = async (env, b) => typeof b.cap === 'string' && sameSecret(b.cap, await listenCap(env, b.sessionId));
 async function room(req, url, env) {
   const nostore = { 'cache-control': 'no-store' };
   if (url.pathname === '/api/room/ws') {
@@ -647,10 +651,11 @@ async function room(req, url, env) {
   if (!roomReady(env)) return json({ ready: false }, 200, nostore); // not set up yet (or the offline preview): silent
   if (url.pathname === '/api/room/listen') {
     const r = await calls(env, '/sessions/new');
-    return json({ sessionId: r.sessionId }, 200, nostore);
+    return json({ sessionId: r.sessionId, cap: await listenCap(env, r.sessionId) }, 200, nostore);
   }
   if (url.pathname === '/api/room/pull') {
     if (!SID.test(body.sessionId || '') || !Array.isArray(body.tracks) || body.tracks.length > 16) return json({ error: 'bad' }, 400);
+    if (!(await capOk(env, body))) return json({ error: 'not yours' }, 403);
     const live = await (await roomDo(env).fetch('https://room/names')).json(); // only voices that are live right now
     const tracks = body.tracks.filter((t) => live.includes(t.trackName) && SID.test(t.sessionId || '')).map((t) => ({ location: 'remote', sessionId: t.sessionId, trackName: t.trackName }));
     if (!tracks.length) return json({ tracks: [] }, 200, nostore);
@@ -658,6 +663,7 @@ async function room(req, url, env) {
   }
   if (url.pathname === '/api/room/renegotiate') {
     if (!SID.test(body.sessionId || '') || typeof body.sdp !== 'string' || body.sdp.length > 20000) return json({ error: 'bad' }, 400);
+    if (!(await capOk(env, body))) return json({ error: 'not yours' }, 403);
     await calls(env, `/sessions/${body.sessionId}/renegotiate`, 'PUT', { sessionDescription: { type: 'answer', sdp: body.sdp } });
     return json({ ok: true }, 200, nostore);
   }

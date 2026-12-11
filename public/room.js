@@ -48,7 +48,7 @@ function sync() {
 async function ensureListen() {
   if (listen) return listen;
   const r = await post('api/room/listen');
-  if (!r.sessionId) return null;
+  if (!r.sessionId || !r.cap) return null;
   const pc = new RTCPeerConnection({ iceServers: ICE, bundlePolicy: 'max-bundle' });
   pc.ontrack = (e) => {
     const name = midTrack.get(e.transceiver.mid);
@@ -59,19 +59,19 @@ async function ensureListen() {
     a.play().catch(() => {});
     audios.set(name, a);
   };
-  listen = { pc, sessionId: r.sessionId };
+  listen = { pc, sessionId: r.sessionId, cap: r.cap };
   return listen;
 }
 async function pull(list) {
   const l = await ensureListen();
   if (!l) return;
-  const r = await post('api/room/pull', { sessionId: l.sessionId, tracks: list.map((s) => ({ sessionId: s.sessionId, trackName: s.trackName })) });
+  const r = await post('api/room/pull', { sessionId: l.sessionId, cap: l.cap, tracks: list.map((s) => ({ sessionId: s.sessionId, trackName: s.trackName })) });
   for (const t of r.tracks || []) if (t.mid && !t.error) midTrack.set(t.mid, t.trackName);
   if (r.requiresImmediateRenegotiation && r.sessionDescription) {
     await l.pc.setRemoteDescription(r.sessionDescription);
     const answer = await l.pc.createAnswer();
     await l.pc.setLocalDescription(answer);
-    await post('api/room/renegotiate', { sessionId: l.sessionId, sdp: answer.sdp });
+    await post('api/room/renegotiate', { sessionId: l.sessionId, cap: l.cap, sdp: answer.sdp });
   }
 }
 

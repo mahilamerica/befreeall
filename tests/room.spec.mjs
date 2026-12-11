@@ -10,7 +10,7 @@ function watch(page) {
   return errors;
 }
 
-test('room: all black, the heart in the middle is the mic, no words, nothing scrolls', async ({ page }) => {
+test('room: all black, the heart in the middle is the mic, no words, nothing scrolls', async ({ page, browserName }) => {
   const errors = watch(page);
   await page.goto('/');
   // no visible words (screen readers still get a name, in .sr and the heart's label)
@@ -27,7 +27,8 @@ test('room: all black, the heart in the middle is the mic, no words, nothing scr
   expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight + 1 && document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(0, 0, 0)');
   // keyboard reaches it
-  await page.keyboard.press('Tab');
+  // (Safari on a Mac moves to buttons with Option+Tab; plain Tab only visits text fields unless the user turns it on)
+  await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
   expect(await page.evaluate(() => document.activeElement?.id)).toBe('room-heart');
   expect(errors).toEqual([]);
 });
